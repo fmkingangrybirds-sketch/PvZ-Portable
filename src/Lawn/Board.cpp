@@ -830,36 +830,36 @@ void Board::LoadBackgroundImages()
 	switch (mBackground)
 	{
 	case BackgroundType::BACKGROUND_1_DAY:
-		mLoadedResourceNames.push_back("DelayLoad_Background1");
+		PvzpLoadResources("DelayLoad_Background1");
 		if ((mApp->IsAdventureMode() && mLevel <= 4) || mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_RESODDED)
 		{
-			mLoadedResourceNames.push_back("DelayLoad_BackgroundUnsodded");
+			PvzpLoadResources("DelayLoad_BackgroundUnsodded");
 		}
 		break;
 
 	case BackgroundType::BACKGROUND_2_NIGHT:
-		mLoadedResourceNames.push_back("DelayLoad_Background2");
+		PvzpLoadResources("DelayLoad_Background2");
 		break;
 
 	case BackgroundType::BACKGROUND_3_POOL:
-		mLoadedResourceNames.push_back("DelayLoad_Background3");
+		PvzpLoadResources("DelayLoad_Background3");
 		break;
 
 	case BackgroundType::BACKGROUND_4_FOG:
-		mLoadedResourceNames.push_back("DelayLoad_Background4");
+		PvzpLoadResources("DelayLoad_Background4");
 		break;
 
 	case BackgroundType::BACKGROUND_5_ROOF:
-		mLoadedResourceNames.push_back("DelayLoad_Background5");
+		PvzpLoadResources("DelayLoad_Background5");
 		break;
 
 	case BackgroundType::BACKGROUND_6_BOSS:
-		mLoadedResourceNames.push_back("DelayLoad_Background6");
+		PvzpLoadResources("DelayLoad_Background6");
 		break;
 
 	case BackgroundType::BACKGROUND_GREENHOUSE:
-		mLoadedResourceNames.push_back("DelayLoad_GreenHouseGarden");
-		mLoadedResourceNames.push_back("DelayLoad_GreenHouseOverlay");
+		PvzpLoadResources("DelayLoad_GreenHouseGarden");
+		PvzpLoadResources("DelayLoad_GreenHouseOverlay");
 		break;
 
 	case BackgroundType::BACKGROUND_TREEOFWISDOM:
@@ -867,12 +867,12 @@ void Board::LoadBackgroundImages()
 		break;
 
 	case BackgroundType::BACKGROUND_ZOMBIQUARIUM:
-		mLoadedResourceNames.push_back("DelayLoad_Zombiquarium");
-		mLoadedResourceNames.push_back("DelayLoad_GreenHouseOverlay");
+		PvzpLoadResources("DelayLoad_Zombiquarium");
+		PvzpLoadResources("DelayLoad_GreenHouseOverlay");
 		break;
 
 	case BackgroundType::BACKGROUND_MUSHROOM_GARDEN:
-		mLoadedResourceNames.push_back("DelayLoad_MushroomGarden");
+		PvzpLoadResources("DelayLoad_MushroomGarden");
 		break;
 
 	default:
@@ -880,8 +880,7 @@ void Board::LoadBackgroundImages()
 		break;
 	}
 
-	for (std::string& resource : mLoadedResourceNames)
-		PvzpLoadResources(resource.c_str());
+
 }
 
 void Board::PickBackground()
