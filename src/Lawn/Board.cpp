@@ -586,26 +586,19 @@ void Board::PutInMissingZombies(int theWaveNumber, ZombiePicker* theZombiePicker
 
 void Board::PickZombieWaves()
 {
-	// Set the total number of waves
 	if (mApp->IsAdventureMode())
 	{
 		if (mApp->IsWhackAZombieLevel())
-		{
 			mNumWaves = 10;
-		}
 		else
 		{
-						mNumWaves = gZombieWaves[std::clamp(mLevel - 1, 0, NUM_LEVELS - 1)];
+			mNumWaves = gZombieWaves[std::clamp(mLevel - 1, 0, NUM_LEVELS - 1)];
 			if (!mApp->IsFirstTimeAdventureMode() && !mApp->IsMiniBossLevel())
-			{
 				mNumWaves = mNumWaves < 10 ? 20 : mNumWaves + 10;
-			}
 			if (mLevel == 1)
-			{
 				mNumWaves = 10;
-			}
-       }
-} 
+		}
+	}
 	else
 	{
 		GameMode aGameMode = mApp->mGameMode;
@@ -615,14 +608,9 @@ void Board::PickZombieWaves()
 			mNumWaves = 0;
 		else if (aGameMode == GameMode::GAMEMODE_CHALLENGE_WHACK_A_ZOMBIE)
 			mNumWaves = 12;
-		else if (aGameMode == GameMode::GAMEMODE_CHALLENGE_WALLNUT_BOWLING || aGameMode == GameMode::GAMEMODE_CHALLENGE_AIR_RAID ||
-				 aGameMode == GameMode::GAMEMODE_CHALLENGE_GRAVE_DANGER || aGameMode == GameMode::GAMEMODE_CHALLENGE_HIGH_GRAVITY ||
-				 aGameMode == GameMode::GAMEMODE_CHALLENGE_PORTAL_COMBAT || aGameMode == GameMode::GAMEMODE_CHALLENGE_WAR_AND_PEAS ||
-				 aGameMode == GameMode::GAMEMODE_CHALLENGE_INVISIGHOUL)
+		else if (aGameMode >= GameMode::GAMEMODE_CHALLENGE_WALLNUT_BOWLING && aGameMode <= GameMode::GAMEMODE_CHALLENGE_INVISIGHOUL)
 			mNumWaves = 20;
-		else if (mApp->IsStormyNightLevel() || mApp->IsLittleTroubleLevel() || mApp->IsBungeeBlitzLevel() ||
-				 aGameMode == GameMode::GAMEMODE_CHALLENGE_COLUMN || mApp->IsShovelLevel() || aGameMode == GameMode::GAMEMODE_CHALLENGE_WAR_AND_PEAS_2 ||
-				 aGameMode == GameMode::GAMEMODE_CHALLENGE_WALLNUT_BOWLING_2 || aGameMode == GameMode::GAMEMODE_CHALLENGE_POGO_PARTY)
+		else if (mApp->IsStormyNightLevel() || mApp->IsLittleTroubleLevel() || mApp->IsBungeeBlitzLevel() || mApp->IsShovelLevel())
 			mNumWaves = 30;
 		else
 			mNumWaves = 40;
@@ -638,32 +626,25 @@ void Board::PickZombieWaves()
 		ZombiePickerInitForWave(&aZombiePicker);
 		mZombiesInWave[aWave][0] = ZombieType::ZOMBIE_INVALID;
 
-				bool aIsFlagWave = IsFlagWave(aWave);
+		bool aIsFlagWave = IsFlagWave(aWave);
 		bool aIsFinalWave = aWave == mNumWaves - 1;
 		int& aZombiePoints = aZombiePicker.mZombiePoints;
 
 		if (mApp->IsAdventureMode() && mLevel == 1)
 		{
 			if (aIsFinalWave)
-			{
 				PutZombieInWave(ZombieType::ZOMBIE_FLAG, aWave, &aZombiePicker);
-			}
 
-			aZombiePoints = aWave + 2;
-			if (aIsFinalWave)
-			{
-				aZombiePoints += 4;
-			}
+			aZombiePoints = aWave + 2 + (aIsFinalWave ? 4 : 0);
 
 			while (aZombiePoints > 0 && aZombiePicker.mZombieCount < MAX_ZOMBIES_IN_WAVE)
 			{
 				ZombieType aZombieType = PickZombieType(aZombiePoints, aWave, &aZombiePicker);
+				if (aZombieType == ZombieType::ZOMBIE_INVALID) break;
 				PutZombieInWave(aZombieType, aWave, &aZombiePicker);
 			}
 			continue;
 		}
-
-
 
 		if (mApp->IsBungeeBlitzLevel() && aIsFlagWave)
 		{
@@ -674,7 +655,6 @@ void Board::PickZombieWaves()
 				continue;
 		}
 
-		
 		if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_LAST_STAND)
 		{
 			aZombiePoints = (mChallenge->mSurvivalStage * GetNumWavesPerSurvivalStage() + aWave + 10) * 2 / 5 + 1;
@@ -690,6 +670,10 @@ void Board::PickZombieWaves()
 		else
 		{
 			aZombiePoints = aWave / 3 + 1;
+			if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 5)
+			{
+				aZombiePoints += 2;
+			}
 		}
 
 		if (aIsFlagWave)
@@ -707,7 +691,6 @@ void Board::PickZombieWaves()
 			}
 		}
 
-		// Certain levels multiply the zombie points
 		if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_COLUMN)
 		{
 			aZombiePoints *= 6;
@@ -729,13 +712,12 @@ void Board::PickZombieWaves()
 			aZombiePoints *= 2;
 		}
 
-		// Newly introduced zombies have fixed spawns in specific waves
 		if (aIntroZombieType != ZombieType::ZOMBIE_INVALID && aIntroZombieType != ZombieType::ZOMBIE_DUCKY_TUBE)
 		{
 			bool aSpawnIntro = false;
 			if ((aIntroZombieType == ZombieType::ZOMBIE_DIGGER || aIntroZombieType == ZombieType::ZOMBIE_BALLOON))
 			{
-				if (aWave + 1== 7 || aIsFinalWave)
+				if (aWave + 1 == 7 || aIsFinalWave)
 				{
 					aSpawnIntro = true;
 				}
@@ -758,12 +740,10 @@ void Board::PickZombieWaves()
 			}
 		}
 
-		// Level 5-10 adds a Gargantuar to the final wave
 		if (mLevel == 50 && aIsFinalWave)
 		{
 			PutZombieInWave(ZombieType::ZOMBIE_GARGANTUAR, aWave, &aZombiePicker);
 		}
-		// The final wave of an adventure level includes every zombie type of the level
 		if (mApp->IsAdventureMode() && aIsFinalWave)
 		{
 			PutInMissingZombies(aWave, &aZombiePicker);
@@ -802,10 +782,13 @@ void Board::PickZombieWaves()
 			}
 		}
 
-		// Spend the remaining zombie points on random zombies
 		while (aZombiePoints > 0 && aZombiePicker.mZombieCount < MAX_ZOMBIES_IN_WAVE)
 		{
 			ZombieType aZombieType = PickZombieType(aZombiePoints, aWave, &aZombiePicker);
+			if (aZombieType == ZombieType::ZOMBIE_INVALID)
+			{
+				break;
+			}
 			PutZombieInWave(aZombieType, aWave, &aZombiePicker);
 		}
 	}
@@ -824,6 +807,7 @@ int Board::GetLevelRandSeed()
 	}
 	return aRndSeed;
 }
+
 
 void Board::LoadBackgroundImages()
 {
@@ -1276,8 +1260,11 @@ bool Board::IsZombieWaveDistributionOk()
 		}
 	}
 	return true;
-
 }
+
+
+
+
 
 void Board::InitZombieWaves()
 {
@@ -2608,8 +2595,16 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
 		aPickCount++;
 	}
 
+		if (aPickCount == 0)
+	{
+		return ZombieType::ZOMBIE_INVALID;
+	}
+
 	return (ZombieType)PvzpPickFromWeightedArray(aZombieWeightArray, aPickCount);
 }
+
+	
+
 
 bool Board::IsZombieTypePoolOnly(ZombieType theZombieType)
 {
