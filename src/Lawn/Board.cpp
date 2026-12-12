@@ -830,36 +830,36 @@ void Board::LoadBackgroundImages()
 	switch (mBackground)
 	{
 	case BackgroundType::BACKGROUND_1_DAY:
-		PvzpLoadResources("DelayLoad_Background1");
+		mApp->mResourceManager->LoadResources("DelayLoad_Background1");
 		if ((mApp->IsAdventureMode() && mLevel <= 4) || mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_RESODDED)
 		{
-			PvzpLoadResources("DelayLoad_BackgroundUnsodded");
+			mApp->mResourceManager->LoadResources("DelayLoad_BackgroundUnsodded");
 		}
 		break;
 
 	case BackgroundType::BACKGROUND_2_NIGHT:
-		PvzpLoadResources("DelayLoad_Background2");
+		mApp->mResourceManager->LoadResources("DelayLoad_Background2");
 		break;
 
 	case BackgroundType::BACKGROUND_3_POOL:
-		PvzpLoadResources("DelayLoad_Background3");
+		mApp->mResourceManager->LoadResources("DelayLoad_Background3");
 		break;
 
 	case BackgroundType::BACKGROUND_4_FOG:
-		PvzpLoadResources("DelayLoad_Background4");
+		mApp->mResourceManager->LoadResources("DelayLoad_Background4");
 		break;
 
 	case BackgroundType::BACKGROUND_5_ROOF:
-		PvzpLoadResources("DelayLoad_Background5");
+		mApp->mResourceManager->LoadResources("DelayLoad_Background5");
 		break;
 
 	case BackgroundType::BACKGROUND_6_BOSS:
-		PvzpLoadResources("DelayLoad_Background6");
+		mApp->mResourceManager->LoadResources("DelayLoad_Background6");
 		break;
 
 	case BackgroundType::BACKGROUND_GREENHOUSE:
-		PvzpLoadResources("DelayLoad_GreenHouseGarden");
-		PvzpLoadResources("DelayLoad_GreenHouseOverlay");
+		mApp->mResourceManager->LoadResources("DelayLoad_GreenHouseGarden");
+		mApp->mResourceManager->LoadResources("DelayLoad_GreenHouseOverlay");
 		break;
 
 	case BackgroundType::BACKGROUND_TREEOFWISDOM:
@@ -867,21 +867,20 @@ void Board::LoadBackgroundImages()
 		break;
 
 	case BackgroundType::BACKGROUND_ZOMBIQUARIUM:
-		PvzpLoadResources("DelayLoad_Zombiquarium");
-		PvzpLoadResources("DelayLoad_GreenHouseOverlay");
+		mApp->mResourceManager->LoadResources("DelayLoad_Zombiquarium");
+		mApp->mResourceManager->LoadResources("DelayLoad_GreenHouseOverlay");
 		break;
 
 	case BackgroundType::BACKGROUND_MUSHROOM_GARDEN:
-		PvzpLoadResources("DelayLoad_MushroomGarden");
+		mApp->mResourceManager->LoadResources("DelayLoad_MushroomGarden");
 		break;
 
 	default:
 		PVZP_ASSERT(false);
 		break;
 	}
-
-
 }
+
 
 void Board::PickBackground()
 {
