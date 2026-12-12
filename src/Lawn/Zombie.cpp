@@ -4323,7 +4323,13 @@ void Zombie::CheckForZombieStep()
 	{
 		CheckSquish(ZombieAttackType::ATTACKTYPE_DRIVE_OVER);
 	}
+	else if (mZombieType == ZombieType::ZOMBIE_NEWSPAPER && mZombiePhase == ZombiePhase::PHASE_NEWSPAPER_MAD)
+	{
+		CheckSquish(ZombieAttackType::ATTACKTYPE_DRIVE_OVER);
+	}
 }
+
+
 
 void Zombie::UpdateZombiePosition()
 {
@@ -6898,6 +6904,7 @@ void Zombie::CheckIfPreyCaught()
 		mZombieType == ZombieType::ZOMBIE_REDEYE_GARGANTUAR ||
 		mZombieType == ZombieType::ZOMBIE_ZAMBONI ||
 		mZombieType == ZombieType::ZOMBIE_CATAPULT ||
+		(mZombieType == ZombieType::ZOMBIE_NEWSPAPER && mZombiePhase == ZombiePhase::PHASE_NEWSPAPER_MAD) ||
 		mZombieType == ZombieType::ZOMBIE_BOSS ||
 		IsBouncingPogo() ||
 		IsBobsledTeamWithSled() ||
