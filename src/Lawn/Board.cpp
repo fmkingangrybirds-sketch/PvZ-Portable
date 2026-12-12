@@ -1196,7 +1196,16 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;
 		return;
 	}
-
+ else if (theForLevel == 2)
+	{
+		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
+		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_WALLNUT_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
+		return;
+	} 
 
 	for (int aZombieType = ZombieType::ZOMBIE_NORMAL; aZombieType < ZombieType::NUM_ZOMBIE_TYPES; aZombieType++)
 	{
@@ -1251,10 +1260,11 @@ void Board::InitZombieWaves()
 		mChallenge->InitZombieWaves();
 	}
 	PickZombieWaves();
-	if (mLevel != 1)
+		if (mLevel != 1 && mLevel != 2)
 	{
 		PVZP_ASSERT(IsZombieWaveDistributionOk());
 	}
+
 	mCurrentWave = 0;
 	mTotalSpawnedWaves = 0;
 	mApp->mSawYeti = false;
@@ -1410,14 +1420,19 @@ void Board::InitLevel()
 	{
 		mSunMoney = 150;
 	}
-	else if (mApp->IsFirstTimeAdventureMode() && mLevel == 1)
+		else if (mApp->IsFirstTimeAdventureMode() && mLevel == 1)
 	{
-		mSunMoney = 500;
+		mSunMoney = 5000;
+	}
+	else if (mApp->IsAdventureMode() && mLevel == 2)
+	{
+		mSunMoney = 1300;
 	}
 	else
 	{
-		mSunMoney = 500;
+		mSunMoney = 1300;
 	}
+
 
 	memset(mRowPickingArray, 0, sizeof(mRowPickingArray));
 	for (int aRow = 0; aRow < MAX_GRID_SIZE_Y; aRow++)
@@ -2489,10 +2504,12 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
 				aFirstAllowedWave = std::max(aAllowedWave, 1);
 			}
 				
-			if (mApp->IsAdventureMode() && mLevel == 1)
+				if (mApp->IsAdventureMode() && (mLevel == 1 || mLevel == 2))
 			{
 				aFirstAllowedWave = 1;
 			}
+
+			
 
 			if (theWaveIndex + 1 < aFirstAllowedWave || theZombiePoints < aZombieDef.mZombieValue)
 			{
@@ -5272,10 +5289,11 @@ void Board::UpdateSunSpawning()
 	if (mSunCountDown != 0)
 		return;
 
-	mNumSunsFallen++;
+		mNumSunsFallen++;
 	mSunCountDown = std::min(SUN_COUNTDOWN_MAX, SUN_COUNTDOWN + mNumSunsFallen * 10) + Rand(SUN_COUNTDOWN_RANGE);
-	CoinType aSunType = mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_SUNNY_DAY ? CoinType::COIN_LARGESUN : CoinType::COIN_SUN;
+	CoinType aSunType = CoinType::COIN_LARGESUN;
 	AddCoin(RandRangeInt(100, 649), 60, aSunType, CoinMotion::COIN_MOTION_FROM_SKY);
+
 }
 
 void Board::NextWaveComing()
