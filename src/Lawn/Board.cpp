@@ -683,9 +683,12 @@ void Board::PickZombieWaves()
 
 			if (mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_WAR_AND_PEAS && mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_WAR_AND_PEAS_2)
 			{
-				for (int _i = 0; _i < aPlainZombiesNum; _i++)
+				if (!(mApp->IsAdventureMode() && mLevel == 10))
 				{
-					PutZombieInWave(ZombieType::ZOMBIE_NORMAL, aWave, &aZombiePicker);
+					for (int _i = 0; _i < aPlainZombiesNum; _i++)
+					{
+						PutZombieInWave(ZombieType::ZOMBIE_NORMAL, aWave, &aZombiePicker);
+					}
 				}
 				PutZombieInWave(ZombieType::ZOMBIE_FLAG, aWave, &aZombiePicker);
 			}
@@ -744,10 +747,11 @@ void Board::PickZombieWaves()
 		{
 			PutZombieInWave(ZombieType::ZOMBIE_GARGANTUAR, aWave, &aZombiePicker);
 		}
-		if (mApp->IsAdventureMode() && aIsFinalWave)
+		if (mApp->IsAdventureMode() && aIsFinalWave && mLevel != 10)
 		{
 			PutInMissingZombies(aWave, &aZombiePicker);
 		}
+
 		if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_COLUMN)
 		{
 			if (aWave % 10 == 5)
@@ -1271,6 +1275,24 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		return;
 	}
 
+ 	else if (theForLevel == 10)
+	{
+		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
+		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_LADDER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_DANCER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_CATAPULT] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true;
+		return;
+	}
 
 
 
@@ -1330,7 +1352,7 @@ void Board::InitZombieWaves()
 		mChallenge->InitZombieWaves();
 	}
 	PickZombieWaves();
-					if (mLevel != 1 && mLevel != 2 && mLevel != 3 && mLevel != 4 && mLevel != 5 && mLevel != 6 && mLevel != 7 && mLevel != 8 && mLevel != 9)
+					if (mLevel != 1 && mLevel != 2 && mLevel != 3 && mLevel != 4 && mLevel != 5 && mLevel != 6 && mLevel != 7 && mLevel != 8 && mLevel != 9 && mLevel != 10)
 	{
 		PVZP_ASSERT(IsZombieWaveDistributionOk());
 	}
@@ -2601,7 +2623,7 @@ ZombieType Board::PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePi
 				aFirstAllowedWave = std::max(aAllowedWave, 1);
 			}
 				
-								if (mApp->IsAdventureMode() && (mLevel == 1 || mLevel == 2 || mLevel == 3 || mLevel == 4 || mLevel == 5 || mLevel == 6 || mLevel == 7 || mLevel == 8 || mLevel == 9))
+								if (mApp->IsAdventureMode() && (mLevel == 1 || mLevel == 2 || mLevel == 3 || mLevel == 4 || mLevel == 5 || mLevel == 6 || mLevel == 7 || mLevel == 8 || mLevel == 9 || mLevel == 10))
 		{
 			aFirstAllowedWave = 1;
 		}
