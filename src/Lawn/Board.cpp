@@ -1209,8 +1209,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_CATAPULT] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true; 
+		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true; 
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true; 
 		return;
 	}
