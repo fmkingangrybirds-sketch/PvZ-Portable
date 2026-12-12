@@ -274,12 +274,17 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mHelmHealth = 1100;
 		break;
 
-	case ZombieType::ZOMBIE_DOOR:
+		case ZombieType::ZOMBIE_DOOR:
 		mShieldType = ShieldType::SHIELDTYPE_DOOR;
 		mShieldHealth = 1100;
+		mHelmType = HelmType::HELMTYPE_PAIL;
+		mHelmHealth = 1100;
 		LoadPlainZombieReanim();
+		ReanimShowPrefix("anim_bucket", RENDER_GROUP_NORMAL);
+		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 		AttachShield();
 		break;
+
 
 	case ZombieType::ZOMBIE_YETI:
 		mBodyHealth = 1350;
@@ -581,23 +586,45 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		break;
 	}
 
-	case ZombieType::ZOMBIE_FLAG:
+		case ZombieType::ZOMBIE_FLAG:
 	{
 		mHasObject = true;
+		mShieldType = ShieldType::SHIELDTYPE_DOOR;
+		mShieldHealth = 400;
+		mHelmType = HelmType::HELMTYPE_WALLNUT;
+		mHelmHealth = 400;
+
 		LoadPlainZombieReanim();
+		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
+		ReanimShowPrefix("anim_head", RENDER_GROUP_HIDDEN);
+		ReanimShowPrefix("Zombie_tie", RENDER_GROUP_HIDDEN);
 
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
+
 		Reanimation* aFlagReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_FLAG);
 		aFlagReanim->PlayReanim("Zombie_flag", ReanimLoopType::REANIM_LOOP, 0, 15.0f);
 		mSpecialHeadReanimID = mApp->ReanimationGetID(aFlagReanim);
-		ReanimatorTrackInstance* aTrackInstance = aBodyReanim->GetTrackInstanceByName("Zombie_flaghand");
-		AttachReanim(aTrackInstance->mAttachmentID, aFlagReanim, 0.0f, 0.0f);
+		ReanimatorTrackInstance* aFlagTrack = aBodyReanim->GetTrackInstanceByName("Zombie_flaghand");
+		AttachReanim(aFlagTrack->mAttachmentID, aFlagReanim, 0.0f, 0.0f);
+
+		ReanimatorTrackInstance* aBodyTrack = aBodyReanim->GetTrackInstanceByName("Zombie_body");
+		Reanimation* aHeadReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_WALLNUT);
+		aHeadReanim->PlayReanim("anim_idle", ReanimLoopType::REANIM_LOOP, 0, 15.0f);
+		mZombatarHeadReanimID = mApp->ReanimationGetID(aHeadReanim);
+		AttachEffect* aAttachEffect = AttachReanim(aBodyTrack->mAttachmentID, aHeadReanim, 0.0f, 0.0f);
+		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, 50.0f, 0.0f, 0.2f, -0.8f, 0.8f);
+
 		aBodyReanim->mFrameBasePose = 0;
-		SetupZombatarFlagReanim(aZombatarRecordIndex);
+
+		AttachShield();
+		ReanimShowTrack("Zombie_flaghand", RENDER_GROUP_NORMAL);
+		ReanimShowTrack("Zombie_innerarm_screendoor", RENDER_GROUP_NORMAL);
+		ReanimShowTrack("Zombie_innerarm_screendoor_hand", RENDER_GROUP_HIDDEN);
 
 		mPosX = WIDE_BOARD_WIDTH;
 		break;
 	}
+
 
 	case ZombieType::ZOMBIE_POGO:
 		mVariant = false;
@@ -709,9 +736,10 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		BossSetupReanim();
 		break;
 
-	case ZombieType::ZOMBIE_PEA_HEAD:
+		case ZombieType::ZOMBIE_PEA_HEAD:
 	{
 		LoadPlainZombieReanim();
+		ReanimShowPrefix("anim_cone", RENDER_GROUP_NORMAL);
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 		ReanimShowPrefix("anim_head2", RENDER_GROUP_HIDDEN);
 
@@ -730,10 +758,13 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		aBodyReanim->mFrameBasePose = 0;
 		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, 65.0f, -5.0f, 0.2f, -1.0f, 1.0f);
 
+		mHelmType = HelmType::HELMTYPE_TRAFFIC_CONE;
+		mHelmHealth = 370;
 		mPhaseCounter = 150;
 		mVariant = false;
 		break;
 	}
+
 
 	case ZombieType::ZOMBIE_WALLNUT_HEAD:
 	{
@@ -829,11 +860,14 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		break;
 	}
 
-	case ZombieType::ZOMBIE_SQUASH_HEAD:
+		case ZombieType::ZOMBIE_SQUASH_HEAD:
 	{
+		mShieldType = ShieldType::SHIELDTYPE_DOOR;
+		mShieldHealth = 1100;
 		LoadPlainZombieReanim();
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 		ReanimShowPrefix("anim_head2", RENDER_GROUP_HIDDEN);
+		AttachShield();
 
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 		if (IsOnBoard())
@@ -854,6 +888,7 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mVariant = false;
 		break;
 	}
+
 	case ZombieType::ZOMBIE_CACHED_POLEVAULTER_WITH_POLE:
 	case ZombieType::NUM_ZOMBIE_TYPES:
 	case ZombieType::NUM_CACHED_ZOMBIE_TYPES:
@@ -950,24 +985,43 @@ void Zombie::SetupReanimLayers(Reanimation* aReanim, ZombieType theZombieType)
 		aReanim->AssignRenderGroupToPrefix("anim_bucket", RENDER_GROUP_NORMAL);
 		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 	}
-	else if (theZombieType == ZombieType::ZOMBIE_DOOR)
+		else if (theZombieType == ZombieType::ZOMBIE_DOOR)
 	{
 		SetupDoorArms(aReanim, true);
+		aReanim->AssignRenderGroupToPrefix("anim_bucket", RENDER_GROUP_NORMAL);
+		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 	}
+
 	else if (theZombieType == ZombieType::ZOMBIE_NEWSPAPER)
 	{
 		aReanim->AssignRenderGroupToPrefix("Zombie_paper_paper", RENDER_GROUP_HIDDEN);
 	}
-	else if (theZombieType == ZombieType::ZOMBIE_FLAG)
+		else if (theZombieType == ZombieType::ZOMBIE_FLAG)
 	{
-		aReanim->AssignRenderGroupToPrefix("anim_innerarm", RENDER_GROUP_HIDDEN);
+		SetupDoorArms(aReanim, true);
 		aReanim->AssignRenderGroupToTrack("Zombie_flaghand", RENDER_GROUP_NORMAL);
 		aReanim->AssignRenderGroupToTrack("Zombie_innerarm_screendoor", RENDER_GROUP_NORMAL);
+		aReanim->AssignRenderGroupToTrack("Zombie_innerarm_screendoor_hand", RENDER_GROUP_HIDDEN);
+		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
+		aReanim->AssignRenderGroupToPrefix("anim_head", RENDER_GROUP_HIDDEN);
+		aReanim->AssignRenderGroupToPrefix("Zombie_tie", RENDER_GROUP_HIDDEN);
 	}
+
 	else if (theZombieType == ZombieType::ZOMBIE_DUCKY_TUBE)
 	{
 		aReanim->AssignRenderGroupToPrefix("Zombie_duckytube", RENDER_GROUP_NORMAL);
 	}
+		else if (theZombieType == ZombieType::ZOMBIE_PEA_HEAD)
+	{
+		aReanim->AssignRenderGroupToPrefix("anim_cone", RENDER_GROUP_NORMAL);
+		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
+	}
+		else if (theZombieType == ZombieType::ZOMBIE_SQUASH_HEAD)
+	{
+		SetupDoorArms(aReanim, true);
+	}
+
+
 }
 
 void Zombie::ShowDoorArms(bool theShow)
@@ -976,6 +1030,13 @@ void Zombie::ShowDoorArms(bool theShow)
 	if (aBodyReanim)
 	{
 		SetupDoorArms(aBodyReanim, theShow);
+		if (mZombieType == ZombieType::ZOMBIE_FLAG && mHasObject)
+		{
+			ReanimShowPrefix("anim_innerarm", RENDER_GROUP_HIDDEN);
+			ReanimShowTrack("Zombie_flaghand", RENDER_GROUP_NORMAL);
+			ReanimShowTrack("Zombie_innerarm_screendoor", RENDER_GROUP_NORMAL);
+			ReanimShowTrack("Zombie_innerarm_screendoor_hand", RENDER_GROUP_HIDDEN);
+		}
 		if (!mHasArm)
 		{
 			ReanimShowPrefix("Zombie_outerarm_lower", RENDER_GROUP_HIDDEN);
@@ -983,6 +1044,7 @@ void Zombie::ShowDoorArms(bool theShow)
 		}
 	}
 }
+
 
 void Zombie::ReanimIgnoreClipRect(const char* theTrackName, bool theIgnoreClipRect)
 {
@@ -1195,6 +1257,10 @@ void Zombie::PickRandomSpeed()
 	else if (mZombieType == ZombieType::ZOMBIE_YETI)
 	{
 		mVelX = 0.4f;
+	}
+		else if (mZombieType == ZombieType::ZOMBIE_FLAG)
+	{
+		mVelX = 0.60f;
 	}
 	else if (mZombieType == ZombieType::ZOMBIE_DANCER || mZombieType == ZombieType::ZOMBIE_BACKUP_DANCER ||
 		mZombieType == ZombieType::ZOMBIE_POGO || mZombieType == ZombieType::ZOMBIE_FLAG)
@@ -2492,6 +2558,10 @@ void Zombie::UpdateZombieSquashHead()
 	if (mHasHead && mIsEating && mZombiePhase == ZombiePhase::PHASE_SQUASH_PRE_LAUNCH)
 	{
 		StopEating();
+		if (mShieldType != ShieldType::SHIELDTYPE_NONE)
+		{
+			DropShield(0U);
+		}
 		PlayZombieReanim("anim_idle", ReanimLoopType::REANIM_LOOP, 20, 12.0f);
 		mHasHead = false;
 
@@ -7783,16 +7853,20 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
 			PVZP_ASSERT(aBodyReanim);
 			aBodyReanim->SetImageOverride("zombie_football_helmet", IMAGE_REANIM_ZOMBIE_FOOTBALL_HELMET3);
 		}
-		else if (mHelmType == HelmType::HELMTYPE_WALLNUT && aDamageIndexAfterDamage == 1)
+
+		
+					else if (mHelmType == HelmType::HELMTYPE_WALLNUT && aDamageIndexAfterDamage == 1)
 		{
-			Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
-			aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED1);
+			Reanimation* aHeadReanim = mApp->ReanimationTryToGet(mZombieType == ZombieType::ZOMBIE_FLAG ? mZombatarHeadReanimID : mSpecialHeadReanimID);
+			if (aHeadReanim) aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED1);
 		}
 		else if (mHelmType == HelmType::HELMTYPE_WALLNUT && aDamageIndexAfterDamage == 2)
 		{
-			Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
-			aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED2);
+			Reanimation* aHeadReanim = mApp->ReanimationTryToGet(mZombieType == ZombieType::ZOMBIE_FLAG ? mZombatarHeadReanimID : mSpecialHeadReanimID);
+			if (aHeadReanim) aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED2);
 		}
+
+
 		else if (mHelmType == HelmType::HELMTYPE_TALLNUT && aDamageIndexAfterDamage == 1)
 		{
 			Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
