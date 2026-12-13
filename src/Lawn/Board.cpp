@@ -1358,11 +1358,11 @@ void Board::InitZombieWaves()
 	if (mApp->IsAdventureMode())
 	{
 		InitZombieWavesForLevel(mLevel);
-		if (mLevel >= 1 && mLevel <= 50)
+				if (mLevel >= 1 && mLevel <= 50)
 		{
-			RandSeed(SDL_GetTicks());
+			srand(static_cast<unsigned int>(SDL_GetTicks()));
 		}
-	}
+}
 	else
 	{
 		mChallenge->InitZombieWaves();
