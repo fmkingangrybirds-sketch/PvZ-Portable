@@ -4349,12 +4349,40 @@ void Plant::DoSpecial()
 		}
 		break;
 	}
-	case SeedType::SEED_CHERRYBOMB:
+		case SeedType::SEED_CHERRYBOMB:
 	{
 		mApp->PlayFoley(FoleyType::FOLEY_CHERRYBOMB);
 		mApp->PlayFoley(FoleyType::FOLEY_JUICY);
 
-		if (mBoard->KillAllZombiesInRadius(mRow, aPosX, aPosY, 115, 1, true, aDamageRangeFlags) >= 10)
+		int aZombiesKilled = 0;
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead)
+				continue;
+
+			int aRowDiff = (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS) ? 0 : abs(aZombie->mRow - mRow);
+			if (aRowDiff <= 1 && aZombie->EffectedByDamage(aDamageRangeFlags))
+			{
+				Rect aZombieRect = aZombie->GetZombieRect();
+				if (GetCircleRectOverlap(aPosX, aPosY, 115, aZombieRect))
+				{
+					
+					aZombie->TakeDamage(1080, 18U);
+
+					
+					if (!aZombie->mDead && !aZombie->IsDeadOrDying())
+					{
+						aZombie->ApplyChill(false);
+					}
+					else
+					{
+						aZombiesKilled++;
+					}
+				}
+			}
+		}
+
+		if (aZombiesKilled >= 10)
 			ReportAchievement::GiveAchievement(mApp, Explodonator, true);
 
 		mApp->AddPvzpParticle(aPosX, aPosY, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_POWIE);
@@ -4363,6 +4391,7 @@ void Plant::DoSpecial()
 		Die();
 		break;
 	}
+
 	case SeedType::SEED_DOOMSHROOM:
 	{
 		mApp->PlaySample(SOUND_DOOMSHROOM);

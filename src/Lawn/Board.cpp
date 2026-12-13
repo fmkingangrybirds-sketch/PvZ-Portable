@@ -1194,6 +1194,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_MOWER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true; 
 		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
 		return;
 	}
@@ -1206,6 +1207,8 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_MOWER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true;
+		
 		return;
 	
 	}
