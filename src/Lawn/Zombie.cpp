@@ -629,9 +629,9 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 	{
 		mHasObject = true;
 		mShieldType = ShieldType::SHIELDTYPE_DOOR;
-		mShieldHealth = 600;
+		mShieldHealth = 500;
 		mHelmType = HelmType::HELMTYPE_WALLNUT;
-		mHelmHealth = 600;
+		mHelmHealth = 500;
 
 		LoadPlainZombieReanim();
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
