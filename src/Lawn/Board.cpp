@@ -1171,16 +1171,33 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mChallenge->InitZombieWaves();
 		return;
 	}
-		if (theForLevel == 1)
+			if (theForLevel == 1)
 	{
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
-		mZombieAllowed[ZombieType::ZOMBIE_PEA_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_YETI] = true;         
+		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_DUCKY_TUBE] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_POGO] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_YETI] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_LADDER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_CATAPULT] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_IMP] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_PEA_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_WALLNUT_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_MOWER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
 		return;
 	}
  	else if (theForLevel == 2)
@@ -1190,15 +1207,17 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_WALLNUT_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		return;
 	}
  	else if (theForLevel == 3)
 	{
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
-		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true; 
+		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_MOWER] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true; 
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true; 
+		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true; 
 		return;
 	}
  
@@ -1206,11 +1225,10 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 	{
 		memset(mZombieAllowed, false, sizeof(mZombieAllowed));
 		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;      
-		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true;     
-		mZombieAllowed[ZombieType::ZOMBIE_TRAFFIC_CONE] = true;  
-		mZombieAllowed[ZombieType::ZOMBIE_BACKUP_DANCER] = true; 
-		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;         
+		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;      
+		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;     
+		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;  
+		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true; 
 		return;
 	}
 
@@ -1223,6 +1241,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;  
 		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;      
 		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true;
+		
 		return;
 	}
 		else if (theForLevel == 6)
@@ -1233,6 +1252,7 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DANCER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_WALLNUT_HEAD] = true;
+		mZombieAllowed[ZombieType::ZOMBIE_POLEVAULTER] = true; 
 		return;
 	}
 		else if (theForLevel == 7)
@@ -1343,15 +1363,20 @@ void Board::InitZombieWaves()
 {
 	memset(mZombieAllowed, false, sizeof(mZombieAllowed));
 	if (mApp->IsAdventureMode())
-
 	{
 		InitZombieWavesForLevel(mLevel);
+		if (mLevel >= 1 && mLevel <= 50)
+		{
+			RandSeed(SDL_GetTicks());
+		}
 	}
 	else
 	{
 		mChallenge->InitZombieWaves();
 	}
 	PickZombieWaves();
+
+
 					if (mLevel != 1 && mLevel != 2 && mLevel != 3 && mLevel != 4 && mLevel != 5 && mLevel != 6 && mLevel != 7 && mLevel != 8 && mLevel != 9 && mLevel != 10)
 	{
 		PVZP_ASSERT(IsZombieWaveDistributionOk());
@@ -1519,36 +1544,36 @@ void Board::InitLevel()
 	}
 	else if (mApp->IsAdventureMode() && mLevel == 2)
 	{
-		mSunMoney = 1300;
+		mSunMoney = 500;
 	}
 	else if (mApp->IsAdventureMode() && mLevel == 3)
 	{
-		mSunMoney = 700;
+		mSunMoney = 200;
 	}
 	else if (mApp->IsAdventureMode() && mLevel == 4)
 	{
-		mSunMoney = 1500;
+		mSunMoney = 200;
 	}
 		else if (mApp->IsAdventureMode() && mLevel == 6)
 	{
-		mSunMoney = 1500;
+		mSunMoney = 200;
 	}
 	else if (mApp->IsAdventureMode() && mLevel == 7)
 	{
-		mSunMoney = 1400;
+		mSunMoney = 200;
 	}
 	else if (mApp->IsAdventureMode() && mLevel == 8)
 	{
-		mSunMoney = 1500;
+		mSunMoney = 200;
 	}
 	else if (mApp->IsAdventureMode() && mLevel == 9)
 	{
-		mSunMoney = 1450;
+		mSunMoney = 500;
 	}
 
 	else
 	{
-		mSunMoney = 1300;
+		mSunMoney = 500;
 	}
 
 

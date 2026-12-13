@@ -1886,7 +1886,7 @@ void Zombie::UpdateZombiePolevaulter()
 			StartWalkAnim(0);
 		}
 	}
-	else if (mZombiePhase == ZombiePhase::PHASE_POLEVAULTER_IN_VAULT)
+		else if (mZombiePhase == ZombiePhase::PHASE_POLEVAULTER_IN_VAULT)
 	{
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 
@@ -1908,6 +1908,13 @@ void Zombie::UpdateZombiePolevaulter()
 
 		if (aBodyReanim->mLoopCount > 0)
 		{
+			Plant* aVaultedPlant = FindPlantTarget(ZombieAttackType::ATTACKTYPE_VAULT);
+			if (aVaultedPlant)
+			{
+				SquishAllInSquare(aVaultedPlant->mPlantCol, aVaultedPlant->mRow, ZombieAttackType::ATTACKTYPE_CHEW);
+				mApp->PlayFoley(FoleyType::FOLEY_THUMP);
+			}
+
 			aJumpEnds = true;
 			mPosX -= 150.0f;
 		}
