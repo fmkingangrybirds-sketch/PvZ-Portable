@@ -635,7 +635,7 @@ void Board::PickZombieWaves()
 			if (aIsFinalWave)
 				PutZombieInWave(ZombieType::ZOMBIE_FLAG, aWave, &aZombiePicker);
 
-						aZombiePoints = aWave * 2 + 12 + (aIsFinalWave ? 10 : 0);
+						aZombiePoints = aWave * 2 + 4 + (aIsFinalWave ? 10 : 0);
 
 
 			while (aZombiePoints > 0 && aZombiePicker.mZombieCount < MAX_ZOMBIES_IN_WAVE)
@@ -673,7 +673,7 @@ void Board::PickZombieWaves()
 			aZombiePoints = aWave / 3 + 1;
 			if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 10)
 			{
-				aZombiePoints += 12 + aWave;
+				aZombiePoints += 11 + aWave;
 			}
 		}
 
@@ -1183,7 +1183,6 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_PAIL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_NEWSPAPER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DUCKY_TUBE] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
