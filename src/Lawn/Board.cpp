@@ -596,7 +596,7 @@ void Board::PickZombieWaves()
 			if (!mApp->IsFirstTimeAdventureMode() && !mApp->IsMiniBossLevel())
 				mNumWaves = mNumWaves < 10 ? 20 : mNumWaves + 10;
 			if (mLevel == 1)
-				mNumWaves = 10;
+				mNumWaves = 5;
 		}
 	}
 	else
@@ -1181,21 +1181,16 @@ void Board::InitZombieWavesForLevel(int theForLevel)
 		mZombieAllowed[ZombieType::ZOMBIE_DOOR] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_FOOTBALL] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DUCKY_TUBE] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_ZAMBONI] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JACK_IN_THE_BOX] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_DIGGER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_POGO] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_YETI] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_BUNGEE] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_LADDER] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_CATAPULT] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_IMP] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_PEA_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_WALLNUT_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_JALAPENO_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_GATLING_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_SQUASH_HEAD] = true;
-		mZombieAllowed[ZombieType::ZOMBIE_TALLNUT_HEAD] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_MOWER] = true;
 		mZombieAllowed[ZombieType::ZOMBIE_SNOWPEA_HEAD] = true;
 		return;
