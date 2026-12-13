@@ -676,14 +676,14 @@ void Board::PickZombieWaves()
 			}
 		}
 
-		if (aIsFlagWave)
+				if (aIsFlagWave)
 		{
 			int aPlainZombiesNum = std::min(aZombiePoints, 8);
 			aZombiePoints *= 2.5f;
 
 			if (mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_WAR_AND_PEAS && mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_WAR_AND_PEAS_2)
 			{
-				if (!(mApp->IsAdventureMode() && mLevel == 10))
+				if (!(mApp->IsAdventureMode() && mLevel >= 1 && mLevel <= 10))
 				{
 					for (int _i = 0; _i < aPlainZombiesNum; _i++)
 					{
@@ -693,6 +693,8 @@ void Board::PickZombieWaves()
 				PutZombieInWave(ZombieType::ZOMBIE_FLAG, aWave, &aZombiePicker);
 			}
 		}
+
+
 
 		if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_COLUMN)
 		{
