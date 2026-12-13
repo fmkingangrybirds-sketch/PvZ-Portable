@@ -374,6 +374,7 @@ public:
 	void                            BossHeadSpitEffect();
 	void                            DrawBossFireBall(Graphics* g);
 	void                            UpdateZombiePeaHead();
+	void                            UpdateZombieSnowPeaHead();
 	void                            UpdateZombieJalapenoHead();
 	void                            ApplyBossSmokeParticles(bool theEnable);
 	void                            UpdateZombiquarium();

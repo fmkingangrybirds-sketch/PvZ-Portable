@@ -153,6 +153,7 @@ void Plant::PlantInitialize(int theGridX, int theGridY, SeedType theSeedType, Se
 	const PlantDefinition& aPlantDef = GetPlantDefinition(theSeedType);
 	mIsAsleep = false;
 	mWakeUpCounter = 0;
+	mChilledCounter = 0;
 	mOnBungeeState = PlantOnBungeeState::NOT_ON_BUNGEE;
 	mPottedPlantIndex = -1;
 	mLaunchRate = aPlantDef.mLaunchRate;
@@ -2510,11 +2511,27 @@ void Plant::UpdateBowling()
 		mRow++;
 	}
 }
+void Plant::ApplyChill()
+{
+	if (mChilledCounter == 0)
+	{
+		mApp->PlayFoley(FoleyType::FOLEY_FROZEN);
+	}
+	mChilledCounter = 1000;
+}
+
+
 
 void Plant::UpdateAbilities()
 {
 	if (!IsInPlay())
 		return;
+		
+			if (mChilledCounter > 0)
+	{
+		mChilledCounter--;
+	}
+
 
 	if (mState == PlantState::STATE_DOINGSPECIAL || mSquished)
 	{
@@ -2541,6 +2558,11 @@ void Plant::UpdateAbilities()
 
 	if (mIsAsleep || mSquished || mOnBungeeState != PlantOnBungeeState::NOT_ON_BUNGEE)
 		return;
+			if (mChilledCounter > 0 && (mBoard->mMainCounter % 2 == 1))
+	{
+		return;
+	}
+
 
 	UpdateShooting();
 
@@ -2660,7 +2682,7 @@ void Plant::UpdateReanimColor()
 		}
 	}
 
-	if (isOnGlove)
+		if (isOnGlove)
 	{
 		aColorOverride = Color(128, 128, 128);
 	}
@@ -2676,14 +2698,19 @@ void Plant::UpdateReanimColor()
 	{
 		aColorOverride = Color(255, 64, 64);
 	}
+	else if (mChilledCounter > 0)
+	{
+		aColorOverride = Color(75, 75, 255);
+	}
 	else
 	{
 		aColorOverride = Color(255, 255, 255);
 	}
 
+
 	aBodyReanim->mColorOverride = aColorOverride;
 
-	if (mHighlighted)
+		if (mHighlighted)
 	{
 		aBodyReanim->mExtraAdditiveColor = Color(255, 255, 255, 196);
 		aBodyReanim->mEnableExtraAdditiveDraw = true;
@@ -2704,10 +2731,17 @@ void Plant::UpdateReanimColor()
 		aBodyReanim->mExtraAdditiveColor = Color(aGrayness, aGrayness, aGrayness);
 		aBodyReanim->mEnableExtraAdditiveDraw = true;
 	}
+	else if (mChilledCounter > 0)
+	{
+		aBodyReanim->mExtraAdditiveColor = Color(75, 75, 255, 255);
+		aBodyReanim->mEnableExtraAdditiveDraw = true;
+	}
 	else
 	{
 		aBodyReanim->mEnableExtraAdditiveDraw = false;
 	}
+
+
 
 	if (mBeghouledFlashCountdown > 0)
 	{
@@ -2787,8 +2821,17 @@ void Plant::UpdateReanim()
 		aScaleY *= aScaleFactor;
 		aOffsetY += 80.0f - 80.0f * aScaleFactor;
 	}
+		float aSavedAnimRate = aBodyReanim->mAnimRate;
+	if (mChilledCounter > 0)
+	{
+		aBodyReanim->mAnimRate *= 0.5f;
+	}
 
 	aBodyReanim->Update();
+	aBodyReanim->mAnimRate = aSavedAnimRate;
+
+
+	
 
 	if (mSeedType == SeedType::SEED_LEFTPEATER)
 	{
