@@ -635,7 +635,8 @@ void Board::PickZombieWaves()
 			if (aIsFinalWave)
 				PutZombieInWave(ZombieType::ZOMBIE_FLAG, aWave, &aZombiePicker);
 
-			aZombiePoints = aWave + 2 + (aIsFinalWave ? 4 : 0);
+						aZombiePoints = aWave * 2 + 12 + (aIsFinalWave ? 10 : 0);
+
 
 			while (aZombiePoints > 0 && aZombiePicker.mZombieCount < MAX_ZOMBIES_IN_WAVE)
 			{
@@ -655,7 +656,7 @@ void Board::PickZombieWaves()
 				continue;
 		}
 
-		if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_LAST_STAND)
+				if (mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_LAST_STAND)
 		{
 			aZombiePoints = (mChallenge->mSurvivalStage * GetNumWavesPerSurvivalStage() + aWave + 10) * 2 / 5 + 1;
 		}
@@ -670,11 +671,12 @@ void Board::PickZombieWaves()
 		else
 		{
 			aZombiePoints = aWave / 3 + 1;
-			if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 9)
+			if (mApp->IsAdventureMode() && mLevel >= 2 && mLevel <= 10)
 			{
-				aZombiePoints += 2;
+				aZombiePoints += 12 + aWave;
 			}
 		}
+
 
 				if (aIsFlagWave)
 		{
