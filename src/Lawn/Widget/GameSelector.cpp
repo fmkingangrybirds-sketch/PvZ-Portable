@@ -64,8 +64,11 @@ GameSelectorOverlay::GameSelectorOverlay(GameSelector* theGameSelector)
 
 GameSelector::GameSelector(LawnApp* theApp)
 {
-	mResourceGroups.Acquire("DelayLoad_Zombatar");
-	mResourceGroups.Acquire("DelayLoad_Almanac");
+	mLoadedResourceNames.push_back("DelayLoad_Zombatar");
+	mLoadedResourceNames.push_back("DelayLoad_Almanac");
+
+	for (std::string& resource : mLoadedResourceNames)
+		PvzpLoadResources(resource.c_str());
 
 	mApp = theApp;
 	mLevel = 1;
