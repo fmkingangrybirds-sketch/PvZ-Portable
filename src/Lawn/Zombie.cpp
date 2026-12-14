@@ -90,7 +90,7 @@ constinit const ZombieDefinition gZombieDefs[NUM_ZOMBIE_TYPES] = {
 	{ .mZombieType = ZOMBIE_DOOR, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 4, .mStartingLevel = 13, .mFirstAllowedWave = 5, .mPickWeight = 3500, .mZombieName = "SCREEN_DOOR_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_FOOTBALL, .mReanimationType = REANIM_ZOMBIE_FOOTBALL, .mZombieValue = 7, .mStartingLevel = 16, .mFirstAllowedWave = 5, .mPickWeight = 2000, .mZombieName = "FOOTBALL_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_DANCER, .mReanimationType = REANIM_DANCER, .mZombieValue = 5, .mStartingLevel = 18, .mFirstAllowedWave = 5, .mPickWeight = 1000, .mZombieName = "DANCING_ZOMBIE" },
-	{ .mZombieType = ZOMBIE_BACKUP_DANCER, .mReanimationType = REANIM_BACKUP_DANCER, .mZombieValue = 1, .mStartingLevel = 18, .mFirstAllowedWave = 1, .mPickWeight = 560, .mZombieName = "BACKUP_DANCER" },
+	{ .mZombieType = ZOMBIE_BACKUP_DANCER, .mReanimationType = REANIM_BACKUP_DANCER, .mZombieValue = 1, .mStartingLevel = 18, .mFirstAllowedWave = 1, .mPickWeight = 0, .mZombieName = "BACKUP_DANCER" },
 	{ .mZombieType = ZOMBIE_DUCKY_TUBE, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 1, .mStartingLevel = 21, .mFirstAllowedWave = 5, .mPickWeight = 0, .mZombieName = "DUCKY_TUBE_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_SNORKEL, .mReanimationType = REANIM_SNORKEL, .mZombieValue = 3, .mStartingLevel = 23, .mFirstAllowedWave = 10, .mPickWeight = 2000, .mZombieName = "SNORKEL_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_ZAMBONI, .mReanimationType = REANIM_ZOMBIE_ZAMBONI, .mZombieValue = 7, .mStartingLevel = 26, .mFirstAllowedWave = 10, .mPickWeight = 2000, .mZombieName = "ZOMBONI" },
@@ -100,38 +100,40 @@ constinit const ZombieDefinition gZombieDefs[NUM_ZOMBIE_TYPES] = {
 	{ .mZombieType = ZOMBIE_BALLOON, .mReanimationType = REANIM_BALLOON, .mZombieValue = 2, .mStartingLevel = 33, .mFirstAllowedWave = 10, .mPickWeight = 2000, .mZombieName = "BALLOON_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_DIGGER, .mReanimationType = REANIM_DIGGER, .mZombieValue = 4, .mStartingLevel = 36, .mFirstAllowedWave = 10, .mPickWeight = 1000, .mZombieName = "DIGGER_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_POGO, .mReanimationType = REANIM_POGO, .mZombieValue = 4, .mStartingLevel = 38, .mFirstAllowedWave = 10, .mPickWeight = 1000, .mZombieName = "POGO_ZOMBIE" },
-	{ .mZombieType = ZOMBIE_YETI, .mReanimationType = REANIM_YETI, .mZombieValue = 4, .mStartingLevel = 40, .mFirstAllowedWave = 1, .mPickWeight = 600, .mZombieName = "ZOMBIE_YETI" },
+	{ .mZombieType = ZOMBIE_YETI, .mReanimationType = REANIM_YETI, .mZombieValue = 4, .mStartingLevel = 40, .mFirstAllowedWave = 1, .mPickWeight = 1, .mZombieName = "ZOMBIE_YETI" },
 	{ .mZombieType = ZOMBIE_BUNGEE, .mReanimationType = REANIM_BUNGEE, .mZombieValue = 3, .mStartingLevel = 41, .mFirstAllowedWave = 10, .mPickWeight = 1000, .mZombieName = "BUNGEE_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_LADDER, .mReanimationType = REANIM_LADDER, .mZombieValue = 4, .mStartingLevel = 43, .mFirstAllowedWave = 10, .mPickWeight = 1000, .mZombieName = "LADDER_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_CATAPULT, .mReanimationType = REANIM_CATAPULT, .mZombieValue = 5, .mStartingLevel = 46, .mFirstAllowedWave = 10, .mPickWeight = 1500, .mZombieName = "CATAPULT_ZOMBIE" },
 	{ .mZombieType = ZOMBIE_GARGANTUAR, .mReanimationType = REANIM_GARGANTUAR, .mZombieValue = 10, .mStartingLevel = 48, .mFirstAllowedWave = 15, .mPickWeight = 1500, .mZombieName = "GARGANTUAR" },
 	{ .mZombieType = ZOMBIE_IMP, .mReanimationType = REANIM_IMP, .mZombieValue = 10, .mStartingLevel = 48, .mFirstAllowedWave = 1, .mPickWeight = 0, .mZombieName = "IMP" },
 	{ .mZombieType = ZOMBIE_BOSS, .mReanimationType = REANIM_BOSS, .mZombieValue = 10, .mStartingLevel = 50, .mFirstAllowedWave = 1, .mPickWeight = 0, .mZombieName = "BOSS" },
-	{ .mZombieType = ZOMBIE_PEA_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 1, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
-	{ .mZombieType = ZOMBIE_WALLNUT_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 4, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 4000, .mZombieName = "ZOMBIE" },
-	{ .mZombieType = ZOMBIE_JALAPENO_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
-	{ .mZombieType = ZOMBIE_GATLING_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 3000, .mZombieName = "ZOMBIE" },
-	{ .mZombieType = ZOMBIE_SQUASH_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 3000, .mZombieName = "ZOMBIE" },
-	{ .mZombieType = ZOMBIE_TALLNUT_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 4, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 3400, .mZombieName = "ZOMBIE" },
-	{ .mZombieType = ZOMBIE_REDEYE_GARGANTUAR, .mReanimationType = REANIM_GARGANTUAR, .mZombieValue = 10, .mStartingLevel = 48, .mFirstAllowedWave = 15, .mPickWeight = 2000, .mZombieName = "REDEYED_GARGANTUAR" },
-	{ .mZombieType = ZOMBIE_MOWER, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 6, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 1500, .mZombieName = "ZOMBIE" },
-	{ .mZombieType = ZOMBIE_SNOWPEA_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 2, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
-
-
+	{ .mZombieType = ZOMBIE_PEA_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 1, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 4000, .mZombieName = "ZOMBIE" },
+	{ .mZombieType = ZOMBIE_WALLNUT_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 4, .mStartingLevel = 99, .mFirstAllowedWave = 1, .mPickWeight = 3000, .mZombieName = "ZOMBIE" },
+	{ .mZombieType = ZOMBIE_JALAPENO_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 1000, .mZombieName = "ZOMBIE" },
+	{ .mZombieType = ZOMBIE_GATLING_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
+	{ .mZombieType = ZOMBIE_SQUASH_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 3, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
+	{ .mZombieType = ZOMBIE_TALLNUT_HEAD, .mReanimationType = REANIM_ZOMBIE, .mZombieValue = 4, .mStartingLevel = 99, .mFirstAllowedWave = 10, .mPickWeight = 2000, .mZombieName = "ZOMBIE" },
+	{ .mZombieType = ZOMBIE_REDEYE_GARGANTUAR, .mReanimationType = REANIM_GARGANTUAR, .mZombieValue = 10, .mStartingLevel = 48, .mFirstAllowedWave = 15, .mPickWeight = 6000, .mZombieName = "REDEYED_GARGANTUAR" },
 };
 
 static ZombieType gBossZombieList[] = {
 	ZombieType::ZOMBIE_TRAFFIC_CONE,
 	ZombieType::ZOMBIE_PAIL,
 	ZombieType::ZOMBIE_FOOTBALL,
-	ZombieType::ZOMBIE_POLEVAULTER,
 	ZombieType::ZOMBIE_JACK_IN_THE_BOX,
 	ZombieType::ZOMBIE_LADDER,
 	ZombieType::ZOMBIE_ZAMBONI,
 	ZombieType::ZOMBIE_CATAPULT,
-	ZombieType::ZOMBIE_POGO,
 	ZombieType::ZOMBIE_NEWSPAPER,
 	ZombieType::ZOMBIE_DOOR,
+	ZombieType::ZOMBIE_DANCER,
+	ZombieType::ZOMBIE_YETI,
+	ZombieType::ZOMBIE_PEA_HEAD,
+	ZombieType::ZOMBIE_WALLNUT_HEAD,
+	ZombieType::ZOMBIE_JALAPENO_HEAD,
+	ZombieType::ZOMBIE_GATLING_HEAD,
+	ZombieType::ZOMBIE_SQUASH_HEAD,
+	ZombieType::ZOMBIE_TALLNUT_HEAD,
 	ZombieType::ZOMBIE_GARGANTUAR
 };
 
@@ -278,36 +280,12 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mHelmHealth = 1100;
 		break;
 
-		case ZombieType::ZOMBIE_DOOR:
+	case ZombieType::ZOMBIE_DOOR:
 		mShieldType = ShieldType::SHIELDTYPE_DOOR;
 		mShieldHealth = 1100;
-		mHelmType = HelmType::HELMTYPE_PAIL;
-		mHelmHealth = 1100;
 		LoadPlainZombieReanim();
-		ReanimShowPrefix("anim_bucket", RENDER_GROUP_NORMAL);
-		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 		AttachShield();
 		break;
-
-    	case ZombieType::ZOMBIE_MOWER:
-	{
-		mBodyHealth = 1000;
-		LoadPlainZombieReanim();
-		mZombieRect = Rect(0, 0, 95, 115);
-		mZombieAttackRect = Rect(0, 0, 85, 115);
-
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		ReanimatorTrackInstance* aBodyTrack = aBodyReanim->GetTrackInstanceByName("Zombie_body");
-		Reanimation* aMowerReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_LAWNMOWER);
-		aMowerReanim->PlayReanim("anim_normal", ReanimLoopType::REANIM_LOOP, 0, 12.0f);
-		mSpecialHeadReanimID = mApp->ReanimationGetID(aMowerReanim);
-
-		AttachEffect* aAttachEffect = AttachReanim(aBodyTrack->mAttachmentID, aMowerReanim, 0.0f, 0.0f);
-		aBodyReanim->mFrameBasePose = 0;
-		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, 55.0f, 35.0f, 0.0f, -1.0f, 1.0f);
-		break;
-	}
-
 
 	case ZombieType::ZOMBIE_YETI:
 		mBodyHealth = 1350;
@@ -316,25 +294,11 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mZombieAttackRect = Rect(20, 0, 50, 115);
 		break;
 
-		case ZombieType::ZOMBIE_LADDER:
-	{
+	case ZombieType::ZOMBIE_LADDER:
 		mBodyHealth = 500;
 		mShieldHealth = 500;
 		mShieldType = ShieldType::SHIELDTYPE_LADDER;
-		mHelmType = HelmType::HELMTYPE_PAIL;
-		mHelmHealth = 1100;
 		mZombieAttackRect = Rect(10, 0, 50, 115);
-
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		ReanimatorTrackInstance* aHeadTrack = aBodyReanim->GetTrackInstanceByName("anim_head1");
-		Reanimation* aBucketReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_ZOMBIE);
-		aBucketReanim->SetFramesForLayer("anim_bucket");
-		aBucketReanim->mLoopType = ReanimLoopType::REANIM_LOOP;
-		mZombatarHeadReanimID = mApp->ReanimationGetID(aBucketReanim);
-		AttachEffect* aAttachEffect = AttachReanim(aHeadTrack->mAttachmentID, aBucketReanim, 0.0f, 0.0f);
-		aBodyReanim->mFrameBasePose = 0;
-		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, -5.0f, -15.0f, 0.0f, 1.0f, 1.0f);
-
 		if (IsOnBoard())
 		{
 			mZombiePhase = ZombiePhase::PHASE_LADDER_CARRYING;
@@ -342,12 +306,10 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		}
 		AttachShield();
 		break;
-	}
-
 
 	case ZombieType::ZOMBIE_BUNGEE:
 	{
-		mBodyHealth = 6000;
+		mBodyHealth = 450;
 		mAnimFrames = 4;
 		mAltitude = BUNGEE_ZOMBIE_HEIGHT + RandRangeInt(0, 150);
 		mVelX = 0.0f;
@@ -625,45 +587,23 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		break;
 	}
 
-		case ZombieType::ZOMBIE_FLAG:
+	case ZombieType::ZOMBIE_FLAG:
 	{
 		mHasObject = true;
-		mShieldType = ShieldType::SHIELDTYPE_DOOR;
-		mShieldHealth = 500;
-		mHelmType = HelmType::HELMTYPE_WALLNUT;
-		mHelmHealth = 500;
-
 		LoadPlainZombieReanim();
-		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
-		ReanimShowPrefix("anim_head", RENDER_GROUP_HIDDEN);
-		ReanimShowPrefix("Zombie_tie", RENDER_GROUP_HIDDEN);
 
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-
 		Reanimation* aFlagReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_FLAG);
 		aFlagReanim->PlayReanim("Zombie_flag", ReanimLoopType::REANIM_LOOP, 0, 15.0f);
 		mSpecialHeadReanimID = mApp->ReanimationGetID(aFlagReanim);
-		ReanimatorTrackInstance* aFlagTrack = aBodyReanim->GetTrackInstanceByName("Zombie_flaghand");
-		AttachReanim(aFlagTrack->mAttachmentID, aFlagReanim, 0.0f, 0.0f);
-
-		ReanimatorTrackInstance* aBodyTrack = aBodyReanim->GetTrackInstanceByName("Zombie_body");
-		Reanimation* aHeadReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_WALLNUT);
-		aHeadReanim->PlayReanim("anim_idle", ReanimLoopType::REANIM_LOOP, 0, 15.0f);
-		mZombatarHeadReanimID = mApp->ReanimationGetID(aHeadReanim);
-		AttachEffect* aAttachEffect = AttachReanim(aBodyTrack->mAttachmentID, aHeadReanim, 0.0f, 0.0f);
-		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, 50.0f, 0.0f, 0.2f, -0.8f, 0.8f);
-
+		ReanimatorTrackInstance* aTrackInstance = aBodyReanim->GetTrackInstanceByName("Zombie_flaghand");
+		AttachReanim(aTrackInstance->mAttachmentID, aFlagReanim, 0.0f, 0.0f);
 		aBodyReanim->mFrameBasePose = 0;
-
-		AttachShield();
-		ReanimShowTrack("Zombie_flaghand", RENDER_GROUP_NORMAL);
-		ReanimShowTrack("Zombie_innerarm_screendoor", RENDER_GROUP_NORMAL);
-		ReanimShowTrack("Zombie_innerarm_screendoor_hand", RENDER_GROUP_HIDDEN);
+		SetupZombatarFlagReanim(aZombatarRecordIndex);
 
 		mPosX = WIDE_BOARD_WIDTH;
 		break;
 	}
-
 
 	case ZombieType::ZOMBIE_POGO:
 		mVariant = false;
@@ -676,8 +616,8 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mApp->ReanimationGet(mBodyReanimID)->mAnimTime = 1.0f;
 		break;
 
-	case ZombieType::ZOMBIE_NEWSPAPER:
-		mBodyHealth = 675;
+		case ZombieType::ZOMBIE_NEWSPAPER:
+		mBodyHealth = 700;
 		mZombieAttackRect = Rect(20, 0, 50, 115);
 		mZombiePhase = ZombiePhase::PHASE_NEWSPAPER_READING;
 		mShieldType = ShieldType::SHIELDTYPE_NEWSPAPER;
@@ -685,6 +625,7 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mVariant = false;
 		AttachShield();
 		break;
+
 
 	case ZombieType::ZOMBIE_BALLOON:
 	{
@@ -776,10 +717,9 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		BossSetupReanim();
 		break;
 
-		case ZombieType::ZOMBIE_PEA_HEAD:
+	case ZombieType::ZOMBIE_PEA_HEAD:
 	{
 		LoadPlainZombieReanim();
-		ReanimShowPrefix("anim_cone", RENDER_GROUP_NORMAL);
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 		ReanimShowPrefix("anim_head2", RENDER_GROUP_HIDDEN);
 
@@ -798,39 +738,10 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		aBodyReanim->mFrameBasePose = 0;
 		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, 65.0f, -5.0f, 0.2f, -1.0f, 1.0f);
 
-		mHelmType = HelmType::HELMTYPE_TRAFFIC_CONE;
-		mHelmHealth = 370;
 		mPhaseCounter = 150;
 		mVariant = false;
 		break;
 	}
-		case ZombieType::ZOMBIE_SNOWPEA_HEAD:
-	{
-		LoadPlainZombieReanim();
-		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
-		ReanimShowPrefix("anim_head2", RENDER_GROUP_HIDDEN);
-
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		if (IsOnBoard())
-		{
-			aBodyReanim->SetFramesForLayer("anim_walk2");
-		}
-
-		ReanimatorTrackInstance* aTrackInstance = aBodyReanim->GetTrackInstanceByName("anim_head1");
-		aTrackInstance->mImageOverride = IMAGE_BLANK;
-		Reanimation* aHeadReanim = mApp->AddReanimation(0.0f, 0.0f, 0, ReanimationType::REANIM_SNOWPEA);
-		aHeadReanim->PlayReanim("anim_head_idle", ReanimLoopType::REANIM_LOOP, 0, 15.0f);
-		mSpecialHeadReanimID = mApp->ReanimationGetID(aHeadReanim);
-		AttachEffect* aAttachEffect = AttachReanim(aTrackInstance->mAttachmentID, aHeadReanim, 0.0f, 0.0f);
-		aBodyReanim->mFrameBasePose = 0;
-		PvzpScaleRotateTransformMatrix(aAttachEffect->mOffset, 65.0f, -5.0f, 0.2f, -1.0f, 1.0f);
-
-		mPhaseCounter = 150;
-		mVariant = false;
-		break;
-	}
-
-
 
 	case ZombieType::ZOMBIE_WALLNUT_HEAD:
 	{
@@ -926,14 +837,11 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		break;
 	}
 
-		case ZombieType::ZOMBIE_SQUASH_HEAD:
+	case ZombieType::ZOMBIE_SQUASH_HEAD:
 	{
-		mShieldType = ShieldType::SHIELDTYPE_DOOR;
-		mShieldHealth = 1100;
 		LoadPlainZombieReanim();
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 		ReanimShowPrefix("anim_head2", RENDER_GROUP_HIDDEN);
-		AttachShield();
 
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 		if (IsOnBoard())
@@ -954,7 +862,6 @@ void Zombie::ZombieInitialize(int theRow, ZombieType theType, bool theVariant, Z
 		mVariant = false;
 		break;
 	}
-
 	case ZombieType::ZOMBIE_CACHED_POLEVAULTER_WITH_POLE:
 	case ZombieType::NUM_ZOMBIE_TYPES:
 	case ZombieType::NUM_CACHED_ZOMBIE_TYPES:
@@ -1051,43 +958,24 @@ void Zombie::SetupReanimLayers(Reanimation* aReanim, ZombieType theZombieType)
 		aReanim->AssignRenderGroupToPrefix("anim_bucket", RENDER_GROUP_NORMAL);
 		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 	}
-		else if (theZombieType == ZombieType::ZOMBIE_DOOR)
+	else if (theZombieType == ZombieType::ZOMBIE_DOOR)
 	{
 		SetupDoorArms(aReanim, true);
-		aReanim->AssignRenderGroupToPrefix("anim_bucket", RENDER_GROUP_NORMAL);
-		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
 	}
-
 	else if (theZombieType == ZombieType::ZOMBIE_NEWSPAPER)
 	{
 		aReanim->AssignRenderGroupToPrefix("Zombie_paper_paper", RENDER_GROUP_HIDDEN);
 	}
-		else if (theZombieType == ZombieType::ZOMBIE_FLAG)
+	else if (theZombieType == ZombieType::ZOMBIE_FLAG)
 	{
-		SetupDoorArms(aReanim, true);
+		aReanim->AssignRenderGroupToPrefix("anim_innerarm", RENDER_GROUP_HIDDEN);
 		aReanim->AssignRenderGroupToTrack("Zombie_flaghand", RENDER_GROUP_NORMAL);
 		aReanim->AssignRenderGroupToTrack("Zombie_innerarm_screendoor", RENDER_GROUP_NORMAL);
-		aReanim->AssignRenderGroupToTrack("Zombie_innerarm_screendoor_hand", RENDER_GROUP_HIDDEN);
-		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
-		aReanim->AssignRenderGroupToPrefix("anim_head", RENDER_GROUP_HIDDEN);
-		aReanim->AssignRenderGroupToPrefix("Zombie_tie", RENDER_GROUP_HIDDEN);
 	}
-
 	else if (theZombieType == ZombieType::ZOMBIE_DUCKY_TUBE)
 	{
 		aReanim->AssignRenderGroupToPrefix("Zombie_duckytube", RENDER_GROUP_NORMAL);
 	}
-		else if (theZombieType == ZombieType::ZOMBIE_PEA_HEAD)
-	{
-		aReanim->AssignRenderGroupToPrefix("anim_cone", RENDER_GROUP_NORMAL);
-		aReanim->AssignRenderGroupToPrefix("anim_hair", RENDER_GROUP_HIDDEN);
-	}
-		else if (theZombieType == ZombieType::ZOMBIE_SQUASH_HEAD)
-	{
-		SetupDoorArms(aReanim, true);
-	}
-
-
 }
 
 void Zombie::ShowDoorArms(bool theShow)
@@ -1096,13 +984,6 @@ void Zombie::ShowDoorArms(bool theShow)
 	if (aBodyReanim)
 	{
 		SetupDoorArms(aBodyReanim, theShow);
-		if (mZombieType == ZombieType::ZOMBIE_FLAG && mHasObject)
-		{
-			ReanimShowPrefix("anim_innerarm", RENDER_GROUP_HIDDEN);
-			ReanimShowTrack("Zombie_flaghand", RENDER_GROUP_NORMAL);
-			ReanimShowTrack("Zombie_innerarm_screendoor", RENDER_GROUP_NORMAL);
-			ReanimShowTrack("Zombie_innerarm_screendoor_hand", RENDER_GROUP_HIDDEN);
-		}
 		if (!mHasArm)
 		{
 			ReanimShowPrefix("Zombie_outerarm_lower", RENDER_GROUP_HIDDEN);
@@ -1110,7 +991,6 @@ void Zombie::ShowDoorArms(bool theShow)
 		}
 	}
 }
-
 
 void Zombie::ReanimIgnoreClipRect(const char* theTrackName, bool theIgnoreClipRect)
 {
@@ -1217,6 +1097,45 @@ int Zombie::CountBungeesTargetingSunFlowers()
 
 void Zombie::PickBungeeZombieTarget(int theColumn)
 {
+	if (mMindControlled)
+	{
+		PvzpWeightedGridArray aPicks[MAX_GRID_SIZE_X * MAX_GRID_SIZE_Y];
+		int aPickCount = 0;
+
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this || aZombie->IsDeadOrDying())
+				continue;
+			if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS || aZombie->mZombieType == ZombieType::ZOMBIE_BUNGEE)
+				continue;
+
+			int aCol = mBoard->PixelToGridXKeepOnBoard(aZombie->mPosX + 40.0f, aZombie->mPosY);
+			if (theColumn != -1 && theColumn != aCol)
+				continue;
+
+			if (!mBoard->BungeeIsTargetingCell(aCol, aZombie->mRow))
+			{
+				aPicks[aPickCount].mX = aCol;
+				aPicks[aPickCount].mY = aZombie->mRow;
+				aPicks[aPickCount].mWeight = 10000;
+				aPickCount++;
+			}
+		}
+
+		if (aPickCount == 0)
+		{
+			DieNoLoot();
+			return;
+		}
+
+		PvzpWeightedGridArray* aGrid = PvzpPickFromWeightedGridArray(aPicks, aPickCount);
+		mTargetCol = aGrid->mX;
+		SetRow(aGrid->mY);
+		mPosX = mBoard->GridToPixelX(mTargetCol, mRow);
+		mPosY = GetPosYBasedOnRow(mRow);
+		return;
+	}
+
 	bool aAllowSunFlowerTarget = true;
 	if (CountBungeesTargetingSunFlowers() == mBoard->CountSunFlowers() - 1)
 	{
@@ -1324,15 +1243,6 @@ void Zombie::PickRandomSpeed()
 	{
 		mVelX = 0.4f;
 	}
-		else if (mZombieType == ZombieType::ZOMBIE_MOWER)
-	{
-		mVelX = RandRangeFloat(0.46f, 0.74f);
-	}
-
-		else if (mZombieType == ZombieType::ZOMBIE_FLAG)
-	{
-		mVelX = 0.90f;
-	}
 	else if (mZombieType == ZombieType::ZOMBIE_DANCER || mZombieType == ZombieType::ZOMBIE_BACKUP_DANCER ||
 		mZombieType == ZombieType::ZOMBIE_POGO || mZombieType == ZombieType::ZOMBIE_FLAG)
 	{
@@ -1341,7 +1251,7 @@ void Zombie::PickRandomSpeed()
 	else if (mZombiePhase == ZombiePhase::PHASE_DIGGER_TUNNELING || mZombiePhase == ZombiePhase::PHASE_POLEVAULTER_PRE_VAULT ||
 		mZombieType == ZombieType::ZOMBIE_FOOTBALL || mZombieType == ZombieType::ZOMBIE_SNORKEL || mZombieType == ZombieType::ZOMBIE_JACK_IN_THE_BOX)
 	{
-		mVelX = RandRangeFloat(0.66f, 0.83f);
+		mVelX = RandRangeFloat(0.66f, 0.68f);
 	}
 	else if (mZombiePhase == ZombiePhase::PHASE_LADDER_CARRYING || mZombieType == ZombieType::ZOMBIE_SQUASH_HEAD)
 	{
@@ -1372,6 +1282,38 @@ void Zombie::BungeeStealTarget()
 {
 	PlayZombieReanim("anim_grab", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 24.0f);
 
+	if (mMindControlled)
+	{
+		Zombie* aTargetZombie = nullptr;
+		float aMinDist = 120.0f;
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this || aZombie->IsDeadOrDying())
+				continue;
+			if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS || aZombie->mZombieType == ZombieType::ZOMBIE_BUNGEE)
+				continue;
+
+			if (aZombie->mRow == mRow)
+			{
+				float aDist = std::abs(aZombie->mPosX - mPosX);
+				if (aDist < aMinDist)
+				{
+					aMinDist = aDist;
+					aTargetZombie = aZombie;
+				}
+			}
+		}
+
+		if (aTargetZombie)
+		{
+			mRelatedZombieID = mBoard->ZombieGetID(aTargetZombie);
+			aTargetZombie->mVelX = 0.0f;
+			aTargetZombie->StopEating();
+			mRenderOrder = Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_PROJECTILE, mRow, 0);
+		}
+		return;
+	}
+
 	Plant* aPlant = mBoard->GetTopPlantAt(mTargetCol, mRow, PlantPriority::TOPPLANT_BUNGEE_ORDER);
 	if (aPlant && !aPlant->NotOnGround())
 	{
@@ -1389,6 +1331,16 @@ void Zombie::BungeeStealTarget()
 void Zombie::BungeeLiftTarget()
 {
 	PlayZombieReanim("anim_raise", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 0, 36.0f);
+
+	if (mMindControlled)
+	{
+		Zombie* aTargetZombie = mBoard->ZombieTryToGet(mRelatedZombieID);
+		if (aTargetZombie && !aTargetZombie->mDead)
+		{
+			mApp->PlayFoley(FoleyType::FOLEY_FLOOP);
+		}
+		return;
+	}
 
 	Plant* aPlant = mBoard->mPlants.DataArrayTryToGet(static_cast<unsigned int>(mTargetPlantID));
 	if (aPlant == nullptr)
@@ -1425,6 +1377,7 @@ void Zombie::BungeeLiftTarget()
 		mBoard->mChallenge->IZombiePlantDropRemainingSun(aPlant);
 	}
 }
+
 
 void Zombie::BungeeLanding()
 {
@@ -1466,10 +1419,10 @@ void Zombie::BungeeLanding()
 		mZombiePhase = ZombiePhase::PHASE_BUNGEE_RISING;
 		PlayZombieReanim("anim_raise", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 0, 36.0f);
 	}
-	else  
+	else  // otherwise start stealing the plant
 	{
 		mZombiePhase = ZombiePhase::PHASE_BUNGEE_AT_BOTTOM;
-		mPhaseCounter = 6000;
+		mPhaseCounter = 300;
 		PlayZombieReanim("anim_idle", ReanimLoopType::REANIM_LOOP, 5, 24.0f);
 		mApp->ReanimationGet(mBodyReanimID)->mAnimTime = 0.5f;
 	}
@@ -1493,8 +1446,6 @@ void Zombie::UpdateZombieBungee()
 	}
 	else if (mZombiePhase == ZombiePhase::PHASE_BUNGEE_AT_BOTTOM)
 	{
-		SquishAllInSquare(mTargetCol, mRow, ZombieAttackType::ATTACKTYPE_CHEW);
-
 		if (mPhaseCounter <= 0)
 		{
 			BungeeStealTarget();
@@ -1517,14 +1468,24 @@ void Zombie::UpdateZombieBungee()
 			DieWithLoot();
 		}
 	}
-	else if (mZombiePhase == ZombiePhase::PHASE_BUNGEE_RISING)
+		else if (mZombiePhase == ZombiePhase::PHASE_BUNGEE_RISING)
 	{
 		mAltitude += 8.0f;
+		if (mMindControlled)
+		{
+			Zombie* aTargetZombie = mBoard->ZombieTryToGet(mRelatedZombieID);
+			if (aTargetZombie && !aTargetZombie->mDead)
+			{
+				aTargetZombie->mAltitude = mAltitude;
+				aTargetZombie->mPosX = mPosX;
+			}
+		}
 		if (mAltitude >= 600.0f)
 		{
 			DieNoLoot();
 		}
 	}
+
 	else if (mZombiePhase == ZombiePhase::PHASE_BUNGEE_CUTSCENE)
 	{
 		mAltitude = PvzpAnimateCurve(200, 0, mPhaseCounter, 40, 0, PvzpCurves::CURVE_SIN_WAVE);
@@ -1665,6 +1626,48 @@ void Zombie::UpdateZombiePogo()
 
 void Zombie::ZombieCatapultFire(Plant* thePlant)
 {
+	if (mMindControlled)
+	{
+		Zombie* aTargetZombie = nullptr;
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this || aZombie->IsDeadOrDying())
+				continue;
+			if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS || aZombie->IsFlying() || aZombie->mZombiePhase == ZombiePhase::PHASE_DIGGER_TUNNELING)
+				continue;
+
+			if (aZombie->mRow == mRow && aZombie->mPosX >= mPosX + 60.0f)
+			{
+				if (aTargetZombie == nullptr || aZombie->mPosX > aTargetZombie->mPosX)
+				{
+					aTargetZombie = aZombie;
+				}
+			}
+		}
+
+		float aOriginX = mPosX + 40.0f;
+		float aOriginY = mPosY - 44.0f;
+		float aTargetX = aTargetZombie ? aTargetZombie->mPosX : (mPosX + 300.0f);
+		float aTargetY = aTargetZombie ? aTargetZombie->mPosY : mPosY;
+
+		mApp->PlayFoley(FoleyType::FOLEY_THROW);
+
+		Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_KERNEL);
+		float aRangeX = aTargetX - aOriginX;
+		float aRangeY = aTargetY - aOriginY;
+		if (aRangeX < 40.0f)
+		{
+			aRangeX = 40.0f;
+		}
+		aProjectile->mDamageRangeFlags = 1;
+		aProjectile->mMotionType = ProjectileMotion::MOTION_LOBBED;
+		aProjectile->mVelX = aRangeX / 120.0f;
+		aProjectile->mVelY = 0.0f;
+		aProjectile->mVelZ = aRangeY / 120.0f - 7.0f;
+		aProjectile->mAccZ = 0.115f;
+		return;
+	}
+
 	float aOriginX = mPosX + 113.0f;
 	float aOriginY = mPosY - 44.0f;
 	int aTargetX, aTargetY;
@@ -1694,9 +1697,11 @@ void Zombie::ZombieCatapultFire(Plant* thePlant)
 	aProjectile->mVelZ = aRangeY / 120.0f - 7.0f;
 	aProjectile->mAccZ = 0.115f;
 }
-
 Plant* Zombie::FindCatapultTarget()
 {
+	if (mMindControlled)
+		return nullptr;
+
 	Plant* aTarget = nullptr;
 
 	for (Plant* aPlant : mBoard->mPlants)
@@ -1715,11 +1720,34 @@ Plant* Zombie::FindCatapultTarget()
 	return aTarget;
 }
 
+
 void Zombie::UpdateZombieCatapult()
 {
+	auto HasTarget = [&]() -> bool
+	{
+		if (mMindControlled)
+		{
+			if (mPosX < 100.0f)
+				return false;
+
+			for (Zombie* aZombie : mBoard->mZombies)
+			{
+				if (aZombie->mDead || aZombie->mMindControlled || aZombie == this || aZombie->IsDeadOrDying())
+					continue;
+				if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS || aZombie->IsFlying() || aZombie->mZombiePhase == ZombiePhase::PHASE_DIGGER_TUNNELING)
+					continue;
+
+				if (aZombie->mRow == mRow && aZombie->mPosX >= mPosX + 60.0f)
+					return true;
+			}
+			return false;
+		}
+		return mPosX <= 650 && FindCatapultTarget() != nullptr;
+	};
+
 	if (mZombiePhase == ZombiePhase::PHASE_ZOMBIE_NORMAL)
 	{
-		if (mPosX <= 650 && FindCatapultTarget() && mSummonCounter > 0)
+		if (HasTarget() && mSummonCounter > 0)
 		{
 			mZombiePhase = ZombiePhase::PHASE_CATAPULT_LAUNCHING;
 			mPhaseCounter = 300;
@@ -1731,55 +1759,33 @@ void Zombie::UpdateZombieCatapult()
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 		if (aBodyReanim->ShouldTriggerTimedEvent(0.545f))
 		{
-			Plant* aPlant = FindCatapultTarget();
+			Plant* aPlant = mMindControlled ? nullptr : FindCatapultTarget();
 			ZombieCatapultFire(aPlant);
 		}
 		if (aBodyReanim->mLoopCount > 0)
 		{
 			mSummonCounter--;
-			if (mSummonCounter == 4)
+			if (mSummonCounter >= 1 && mSummonCounter <= 4)
 			{
-				ReanimShowTrack("Zombie_catapult_basketball", RENDER_GROUP_HIDDEN);
-			}
-			else if (mSummonCounter == 3)
-			{
-				ReanimShowTrack("Zombie_catapult_basketball2", RENDER_GROUP_HIDDEN);
-			}
-			else if (mSummonCounter == 2)
-			{
-				ReanimShowTrack("Zombie_catapult_basketball3", RENDER_GROUP_HIDDEN);
-			}
-			else if (mSummonCounter == 1)
-			{
-				ReanimShowTrack("Zombie_catapult_basketball4", RENDER_GROUP_HIDDEN);
-			}
+				
 
-			if (mSummonCounter == 0)
-			{
-				PlayZombieReanim("anim_walk", ReanimLoopType::REANIM_LOOP, 20, 6.0f);
-				mZombiePhase = ZombiePhase::PHASE_ZOMBIE_NORMAL;
-			}
-			else
-			{
-				PlayZombieReanim("anim_idle", ReanimLoopType::REANIM_LOOP, 20, 12.0f);
-				mZombiePhase = ZombiePhase::PHASE_CATAPULT_RELOADING;
-			}
+    std::string aTrackName = (mSummonCounter == 1)
+        ? "Zombie_catapult_basketball"
+        : std::format("Zombie_catapult_basketball{}", 5 - mSummonCounter);
+    ReanimShowTrack(aTrackName.c_str(), RENDER_GROUP_HIDDEN);
+}
+
+			
+		
+			mZombiePhase = (mSummonCounter == 0) ? ZombiePhase::PHASE_ZOMBIE_NORMAL : ZombiePhase::PHASE_CATAPULT_RELOADING;
+			PlayZombieReanim(mSummonCounter == 0 ? "anim_walk" : "anim_idle", ReanimLoopType::REANIM_LOOP, 20, mSummonCounter == 0 ? 6.0f : 12.0f);
 		}
 	}
 	else if (mZombiePhase == ZombiePhase::PHASE_CATAPULT_RELOADING && mPhaseCounter == 0)
 	{
-		Plant* aPlant = FindCatapultTarget();
-		if (aPlant)
-		{
-			mZombiePhase = ZombiePhase::PHASE_CATAPULT_LAUNCHING;
-			mPhaseCounter = 300;
-			PlayZombieReanim("anim_shoot", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 24.0f);
-		}
-		else
-		{
-			PlayZombieReanim("anim_walk", ReanimLoopType::REANIM_LOOP, 20, 6.0f);
-			mZombiePhase = ZombiePhase::PHASE_ZOMBIE_NORMAL;
-		}
+		mZombiePhase = HasTarget() ? ZombiePhase::PHASE_CATAPULT_LAUNCHING : ZombiePhase::PHASE_ZOMBIE_NORMAL;
+		mPhaseCounter = HasTarget() ? 300 : 0;
+		PlayZombieReanim(HasTarget() ? "anim_shoot" : "anim_walk", ReanimLoopType::REANIM_LOOP, 20, HasTarget() ? 24.0f : 6.0f);
 	}
 }
 
@@ -1886,7 +1892,7 @@ void Zombie::UpdateZombiePolevaulter()
 			StartWalkAnim(0);
 		}
 	}
-		else if (mZombiePhase == ZombiePhase::PHASE_POLEVAULTER_IN_VAULT)
+	else if (mZombiePhase == ZombiePhase::PHASE_POLEVAULTER_IN_VAULT)
 	{
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 
@@ -1908,13 +1914,6 @@ void Zombie::UpdateZombiePolevaulter()
 
 		if (aBodyReanim->mLoopCount > 0)
 		{
-			Plant* aVaultedPlant = FindPlantTarget(ZombieAttackType::ATTACKTYPE_VAULT);
-			if (aVaultedPlant)
-			{
-				SquishAllInSquare(aVaultedPlant->mPlantCol, aVaultedPlant->mRow, ZombieAttackType::ATTACKTYPE_CHEW);
-				mApp->PlayFoley(FoleyType::FOLEY_THUMP);
-			}
-
 			aJumpEnds = true;
 			mPosX -= 150.0f;
 		}
@@ -2235,18 +2234,29 @@ void Zombie::UpdateZombieGargantuar()
 		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 		if (aBodyReanim->ShouldTriggerTimedEvent(0.64f))
 		{
-#ifdef PVZP_DO_FIX_BUGS
-			if (mMindControlled)  // hypnotized gargantuars smash zombies
+			if (mMindControlled)
 			{
-				Zombie* aZombie = FindZombieTarget();
-				if (aZombie)
+				Rect aAttackRect = GetZombieAttackRect();
+				for (Zombie* aZombie : mBoard->mZombies)
 				{
-					int aDamage = mZombieType == ZombieType::ZOMBIE_REDEYE_GARGANTUAR ? 1000 : 500;
-					aZombie->TakeDamage(aDamage, 0U);
+					if (aZombie->mDead || aZombie == this || aZombie->mMindControlled || aZombie->IsDeadOrDying())
+						continue;
+
+					if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS)
+					{
+						if (aAttackRect.mX + aAttackRect.mWidth >= 680 && aZombie->EffectedByDamage(13U))
+							aZombie->TakeDamage(1800, 18U);
+						continue;
+					}
+
+					if (aZombie->mRow == mRow && aZombie->EffectedByDamage(13U))
+					{
+						if (GetRectOverlap(aAttackRect, aZombie->GetZombieRect()) > 0)
+							aZombie->TakeDamage(1800, 18U);
+					}
 				}
 			}
 			else
-#endif
 			{
 				Plant* aPlant = FindPlantTarget(ZombieAttackType::ATTACKTYPE_CHEW);
 				if (aPlant)
@@ -2256,9 +2266,7 @@ void Zombie::UpdateZombieGargantuar()
 						TakeDamage(20, 32U);
 						aPlant->SpikeRockTakeDamage();
 						if (aPlant->mPlantHealth <= 0)
-						{
 							SquishAllInSquare(aPlant->mPlantCol, aPlant->mRow, ZombieAttackType::ATTACKTYPE_CHEW);
-						}
 					}
 					else
 					{
@@ -2268,21 +2276,14 @@ void Zombie::UpdateZombieGargantuar()
 
 				if (mApp->IsScaryPotterLevel())
 				{
-					int aGridX = mBoard->PixelToGridX(mPosX, mPosY);
-					GridItem* aScaryPot = mBoard->GetScaryPotAt(aGridX, mRow);
-					if (aScaryPot)
-					{
+					if (GridItem* aScaryPot = mBoard->GetScaryPotAt(mBoard->PixelToGridX(mPosX, mPosY), mRow))
 						mBoard->mChallenge->ScaryPotterOpenPot(aScaryPot);
-					}
 				}
 
 				if (mApp->IsIZombieLevel())
 				{
-					GridItem* aBrain = mBoard->mChallenge->IZombieGetBrainTarget(this);
-					if (aBrain)
-					{
+					if (GridItem* aBrain = mBoard->mChallenge->IZombieGetBrainTarget(this))
 						mBoard->mChallenge->IZombieSquishBrain(aBrain);
-					}
 				}
 			}
 
@@ -2295,7 +2296,6 @@ void Zombie::UpdateZombieGargantuar()
 			mZombiePhase = ZombiePhase::PHASE_ZOMBIE_NORMAL;
 			StartWalkAnim(20);
 		}
-
 		return;
 	}
 
@@ -2311,8 +2311,7 @@ void Zombie::UpdateZombieGargantuar()
 			mApp->PlayFoley(FoleyType::FOLEY_SWING);
 
 			Zombie* aZombieImp = mBoard->AddZombie(ZombieType::ZOMBIE_IMP, mFromWave);
-			if (aZombieImp == nullptr)
-				return;
+			if (!aZombieImp) return;
 
 			float aMinThrowDistance = 40.0f;
 			if (mBoard->StageHasRoof())
@@ -2320,30 +2319,21 @@ void Zombie::UpdateZombieGargantuar()
 				aThrowingDistance -= 180.0f;
 				aMinThrowDistance = -140.0f;
 			}
-			if (aThrowingDistance < aMinThrowDistance)
-			{
-				aThrowingDistance = aMinThrowDistance;
-			}
-			else if (aThrowingDistance > 140.0f)
-			{
-				aThrowingDistance -= RandRangeFloat(0.0f, 100.0f);
-			}
+			aThrowingDistance = std::max(aMinThrowDistance, aThrowingDistance > 140.0f ? aThrowingDistance - RandRangeFloat(0.0f, 100.0f) : aThrowingDistance);
 
-			aZombieImp->mPosX = mPosX - 133.0f;
+			aZombieImp->mPosX = mMindControlled ? mPosX + mWidth : mPosX - 133.0f;
 			aZombieImp->mPosY = GetPosYBasedOnRow(mRow);
 			aZombieImp->SetRow(mRow);
 			aZombieImp->mVariant = false;
 			aZombieImp->mAltitude = 88.0f;
 			aZombieImp->mRenderOrder = mRenderOrder + 1;
 			aZombieImp->mZombiePhase = ZombiePhase::PHASE_IMP_GETTING_THROWN;
-#ifdef PVZP_DO_FIX_BUGS
 			aZombieImp->mScaleZombie = mScaleZombie;
 			aZombieImp->mBodyHealth *= mScaleZombie * mScaleZombie;
 			aZombieImp->mBodyMaxHealth *= mScaleZombie * mScaleZombie;
 
 			if (mMindControlled)
 			{
-				aZombieImp->mPosX = mPosX + mWidth;
 				aZombieImp->StartMindControlled();
 				aZombieImp->mVelX = -3.0f;
 			}
@@ -2351,9 +2341,7 @@ void Zombie::UpdateZombieGargantuar()
 			{
 				aZombieImp->mVelX = 3.0f;
 			}
-#else
-			aZombieImp->mVelX = 3.0f;
-#endif
+
 			aZombieImp->mChilledCounter = mChilledCounter;
 			aZombieImp->mVelZ = 0.5f * (aThrowingDistance / aZombieImp->mVelX) * THOWN_ZOMBIE_GRAVITY;
 			aZombieImp->PlayZombieReanim("anim_thrown", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 0, 18.0f);
@@ -2366,12 +2354,10 @@ void Zombie::UpdateZombieGargantuar()
 			mZombiePhase = ZombiePhase::PHASE_ZOMBIE_NORMAL;
 			StartWalkAnim(20);
 		}
-
 		return;
 	}
 
-	if (IsImmobilizied() || !mHasHead)
-		return;
+	if (IsImmobilizied() || !mHasHead) return;
 
 	if (mHasObject && mBodyHealth < mBodyMaxHealth / 2 && aThrowingDistance > 40.0f)
 	{
@@ -2380,53 +2366,35 @@ void Zombie::UpdateZombieGargantuar()
 		return;
 	}
 
-#ifdef PVZP_DO_FIX_BUGS
 	bool doSmash = false;
 	if (mMindControlled)
 	{
-		doSmash = FindZombieTarget() != nullptr;
-	}
-	else if (FindPlantTarget(ZombieAttackType::ATTACKTYPE_CHEW))
-	{
-		doSmash = true;
-	}
-	else if (mApp->IsScaryPotterLevel())
-	{
-		int aGridX = mBoard->PixelToGridX(mPosX, mPosY);
-		if (mBoard->GetScaryPotAt(aGridX, mRow))
+		Rect aAttackRect = GetZombieAttackRect();
+		for (Zombie* aZombie : mBoard->mZombies)
 		{
-			doSmash = true;
+			if (aZombie->mDead || aZombie == this || aZombie->mMindControlled || aZombie->IsDeadOrDying())
+				continue;
+
+			if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS)
+			{
+				if (aAttackRect.mX + aAttackRect.mWidth >= 680 && aZombie->EffectedByDamage(13U))
+				{ doSmash = true; break; }
+				continue;
+			}
+
+			if (aZombie->mRow == mRow && aZombie->EffectedByDamage(13U))
+			{
+				if (GetRectOverlap(aAttackRect, aZombie->GetZombieRect()) > 0)
+				{ doSmash = true; break; }
+			}
 		}
 	}
-	else if (mApp->IsIZombieLevel())
+	else
 	{
-		if (mBoard->mChallenge->IZombieGetBrainTarget(this))
-		{
-			doSmash = true;
-		}
+		doSmash = FindPlantTarget(ZombieAttackType::ATTACKTYPE_CHEW) ||
+		          (mApp->IsScaryPotterLevel() && mBoard->GetScaryPotAt(mBoard->PixelToGridX(mPosX, mPosY), mRow)) ||
+		          (mApp->IsIZombieLevel() && mBoard->mChallenge->IZombieGetBrainTarget(this));
 	}
-#else
-	bool doSmash = false;
-	if (FindPlantTarget(ZombieAttackType::ATTACKTYPE_CHEW))
-	{
-		doSmash = true;
-	}
-	else if (mApp->IsScaryPotterLevel())
-	{
-		int aGridX = mBoard->PixelToGridX(mPosX, mPosY);
-		if (mBoard->GetScaryPotAt(aGridX, mRow))
-		{
-			doSmash = true;
-		}
-	}
-	else if (mApp->IsIZombieLevel())
-	{
-		if (mBoard->mChallenge->IZombieGetBrainTarget(this))
-		{
-			doSmash = true;
-		}
-	}
-#endif
 
 	if (doSmash)
 	{
@@ -2435,6 +2403,7 @@ void Zombie::UpdateZombieGargantuar()
 		PlayZombieReanim("anim_smash", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 16.0f);
 	}
 }
+
 
 void Zombie::UpdateZombieImp()
 {
@@ -2488,8 +2457,8 @@ void Zombie::UpdateZombiePeaHead()
 
 		float aOriginX = mPosX + aTransform.mTransX - 9.0f;
 		float aOriginY = mPosY + aTransform.mTransY + 6.0f - mAltitude;
-#ifdef PVZP_DO_FIX_BUGS
-		if (mMindControlled)  // hypnotized: fire a friendly pea instead
+
+		if (mMindControlled)
 		{
 			aOriginX += 90.0f * mScaleZombie;
 			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_PEA);
@@ -2500,82 +2469,8 @@ void Zombie::UpdateZombiePeaHead()
 			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_ZOMBIE_PEA);
 			aProjectile->mMotionType = ProjectileMotion::MOTION_BACKWARDS;
 		}
-#else
-		Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_ZOMBIE_PEA);
-		aProjectile->mMotionType = ProjectileMotion::MOTION_BACKWARDS;
-#endif
 
 		mPhaseCounter = 150;
-	}
-}
-void Zombie::UpdateZombieSnowPeaHead()
-{
-	if (!mHasHead)
-		return;
-
-	if (mPhaseCounter == 35)
-	{
-		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
-		aHeadReanim->PlayReanim("anim_shooting", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 35.0f);
-	}
-	else if (mPhaseCounter == 0)
-	{
-		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
-		aHeadReanim->PlayReanim("anim_head_idle", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 15.0f);
-		mApp->PlayFoley(FoleyType::FOLEY_THROW);
-
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		int aTrackIndex = aBodyReanim->FindTrackIndex("anim_head1");
-		ReanimatorTransform aTransform;
-		aBodyReanim->GetCurrentTransform(aTrackIndex, &aTransform);
-
-		float aOriginX = mPosX + aTransform.mTransX - 9.0f;
-		float aOriginY = mPosY + aTransform.mTransY + 6.0f - mAltitude;
-
-		if (mMindControlled)
-		{
-			aOriginX += 90.0f * mScaleZombie;
-			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_SNOWPEA);
-			aProjectile->mDamageRangeFlags = 1;
-		}
-		else
-		{
-			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_SNOWPEA);
-			aProjectile->mMotionType = ProjectileMotion::MOTION_BACKWARDS;
-		}
-
-		mPhaseCounter = 150;
-	}
-}
-
-
-void Zombie::BurnRow(int theRow)  // only used by the PVZP_DO_FIX_BUGS jalapeno zombie fix
-{
-	for (Zombie* aZombie : mBoard->mZombies)
-	{
-		if (aZombie->mDead)
-			continue;
-		if ((aZombie->mZombieType == ZombieType::ZOMBIE_BOSS || aZombie->mRow == theRow) && aZombie->EffectedByDamage(127))
-		{
-			aZombie->RemoveColdEffects();
-			aZombie->ApplyBurn();
-		}
-	}
-
-	for (GridItem* aGridItem : mBoard->mGridItems)
-	{
-		if (aGridItem->mDead)
-			continue;
-		if (aGridItem->mGridY == theRow && aGridItem->mGridItemType == GridItemType::GRIDITEM_LADDER)
-		{
-			aGridItem->GridItemDie();
-		}
-	}
-
-	Zombie* aBossZombie = mBoard->GetBossZombie();
-	if (aBossZombie && aBossZombie->mFireballRow == theRow)
-	{
-		aBossZombie->BossDestroyIceballInRow();
 	}
 }
 
@@ -2591,10 +2486,22 @@ void Zombie::UpdateZombieJalapenoHead()
 		mBoard->DoFwoosh(mRow);
 		mBoard->ShakeBoard(3, -4);
 
-#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)
 		{
-			BurnRow(mRow);
+			for (Zombie* aTarget : mBoard->mZombies)
+			{
+				if (aTarget->mDead || aTarget == this || aTarget->IsDeadOrDying() || aTarget->mMindControlled)
+					continue;
+
+				if (aTarget->mRow == mRow || aTarget->mZombieType == ZombieType::ZOMBIE_BOSS)
+				{
+					aTarget->RemoveColdEffects();
+					aTarget->ApplyBurn();
+				}
+			}
+
+			mBoard->mIceTimer[mRow] = 0;
+			mBoard->mIceMinX[mRow] = BOARD_ICE_START;
 		}
 		else
 		{
@@ -2602,7 +2509,6 @@ void Zombie::UpdateZombieJalapenoHead()
 			{
 				if (aPlant->mDead)
 					continue;
-				//Rect aPlantRect = aPlant->GetPlantRect();
 				if (aPlant->mRow == mRow && !aPlant->NotOnGround())
 				{
 					mBoard->mPlantsEaten++;
@@ -2610,100 +2516,16 @@ void Zombie::UpdateZombieJalapenoHead()
 				}
 			}
 		}
-#else
-		for (Plant* aPlant : mBoard->mPlants)
-		{
-			if (aPlant->mDead)
-				continue;
-			//Rect aPlantRect = aPlant->GetPlantRect();
-			if (aPlant->mRow == mRow && !aPlant->NotOnGround())
-			{
-				mBoard->mPlantsEaten++;
-				aPlant->Die();
-			}
-		}
-#endif
+
 		DieNoLoot();
-	}
-}
-
-void Zombie::UpdateZombieGatlingHead()
-{
-	if (!mHasHead)
-		return;
-
-	if (mPhaseCounter == 100)
-	{
-		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
-		aHeadReanim->PlayReanim("anim_shooting", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 38.0f);
-	}
-	else if (mPhaseCounter == 18 || mPhaseCounter == 35 || mPhaseCounter == 51 || mPhaseCounter == 68)
-	{
-		mApp->PlayFoley(FoleyType::FOLEY_THROW);
-
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		int aTrackIndex = aBodyReanim->FindTrackIndex("anim_head1");
-		ReanimatorTransform aTransform;
-		aBodyReanim->GetCurrentTransform(aTrackIndex, &aTransform);
-
-		float aOriginX = mPosX + aTransform.mTransX - 9.0f;
-		float aOriginY = mPosY + aTransform.mTransY + 6.0f;
-#ifdef PVZP_DO_FIX_BUGS
-		if (mMindControlled)  // hypnotized: fire a friendly pea instead
-		{
-			aOriginX += 90.0f * mScaleZombie;
-			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_PEA);
-			aProjectile->mDamageRangeFlags = 1;
-		}
-		else
-		{
-			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_ZOMBIE_PEA);
-			aProjectile->mMotionType = ProjectileMotion::MOTION_BACKWARDS;
-		}
-#else
-		Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_ZOMBIE_PEA);
-		aProjectile->mMotionType = ProjectileMotion::MOTION_BACKWARDS;
-#endif
-	}
-	else if (mPhaseCounter == 0)
-	{
-		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
-		aHeadReanim->PlayReanim("anim_head_idle", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 15.0f);
-		mPhaseCounter = 150;
 	}
 }
 
 void Zombie::UpdateZombieSquashHead()
 {
-	if (mHasHead && mIsEating && mZombiePhase == ZombiePhase::PHASE_SQUASH_PRE_LAUNCH)
-	{
-		StopEating();
-		if (mShieldType != ShieldType::SHIELDTYPE_NONE)
-		{
-			DropShield(0U);
-		}
-		PlayZombieReanim("anim_idle", ReanimLoopType::REANIM_LOOP, 20, 12.0f);
-		mHasHead = false;
-
-		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
-		aHeadReanim->PlayReanim("anim_jumpup", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 24.0f);
-		aHeadReanim->mRenderOrder = mRenderOrder + 1;
-		aHeadReanim->SetPosition(mPosX + 6.0f, mPosY - 21.0f);
-
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		ReanimatorTrackInstance* aTrackInstance = aBodyReanim->GetTrackInstanceByName("anim_head1");
-		AttachmentDetach(aTrackInstance->mAttachmentID);
-		aHeadReanim->OverrideScale(0.75f, 0.75f);
-		aHeadReanim->mOverlayMatrix.m10 = 0.0f;
-
-		mZombiePhase = ZombiePhase::PHASE_SQUASH_RISING;
-		mPhaseCounter = 95;
-	}
-
 	if (mZombiePhase == ZombiePhase::PHASE_SQUASH_RISING)
 	{
 		int aDestX = mBoard->GridToPixelX(mBoard->PixelToGridXKeepOnBoard(mX, mY), mRow);
-#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)
 		{
 			Zombie* aZombie = FindZombieTarget();
@@ -2716,7 +2538,7 @@ void Zombie::UpdateZombieSquashHead()
 				aDestX += 90.0f * mScaleZombie;
 			}
 		}
-#endif
+
 		int aPosX = PvzpAnimateCurve(50, 20, mPhaseCounter, 0, aDestX - mPosX, PvzpCurves::CURVE_EASE_IN_OUT);
 		int aPosY = PvzpAnimateCurve(50, 20, mPhaseCounter, 0, -20, PvzpCurves::CURVE_EASE_IN_OUT);
 
@@ -2725,7 +2547,6 @@ void Zombie::UpdateZombieSquashHead()
 
 		if (mPhaseCounter == 0)
 		{
-			aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
 			aHeadReanim->PlayReanim("anim_jumpdown", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 0, 60.0f);
 			mZombiePhase = ZombiePhase::PHASE_SQUASH_FALLING;
 			mPhaseCounter = 10;
@@ -2736,7 +2557,6 @@ void Zombie::UpdateZombieSquashHead()
 	{
 		int aPosY = PvzpAnimateCurve(10, 0, mPhaseCounter, -20, 74, PvzpCurves::CURVE_LINEAR);
 		int aDestX = mBoard->GridToPixelX(mBoard->PixelToGridXKeepOnBoard(mX, mY), mRow);
-#ifdef PVZP_DO_FIX_BUGS
 		if (mMindControlled)
 		{
 			Zombie* aZombie = FindZombieTarget();
@@ -2749,21 +2569,19 @@ void Zombie::UpdateZombieSquashHead()
 				aDestX += 90.0f * mScaleZombie;
 			}
 		}
-#endif
 
 		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
 		aHeadReanim->SetPosition(mPosX + 6.0f + aDestX - mPosX, mPosY - 21.0f + aPosY);
 
 		if (mPhaseCounter == 2)
 		{
-#ifdef PVZP_DO_FIX_BUGS
-			if (mMindControlled)  // hypnotized: squash zombies instead
+			if (mMindControlled)
 			{
-				Rect aAttackRect(aDestX - 73, mPosY + 4, 65, 90);  // rect values not verified, TBD
+				Rect aAttackRect(aDestX - 20, mPosY + 4, 85, 90);
 
 				for (Zombie* aZombie : mBoard->mZombies)
 				{
-					if (aZombie->mDead)
+					if (aZombie->mDead || aZombie->mMindControlled || aZombie == this)
 						continue;
 					if ((aZombie->mRow == mRow || aZombie->mZombieType == ZombieType::ZOMBIE_BOSS) && aZombie->EffectedByDamage(13U))
 					{
@@ -2779,9 +2597,6 @@ void Zombie::UpdateZombieSquashHead()
 			{
 				SquishAllInSquare(mBoard->PixelToGridXKeepOnBoard(mX, mY), mRow, ZombieAttackType::ATTACKTYPE_CHEW);
 			}
-#else
-			SquishAllInSquare(mBoard->PixelToGridXKeepOnBoard(mX, mY), mRow, ZombieAttackType::ATTACKTYPE_CHEW);
-#endif
 		}
 
 		if (mPhaseCounter == 0)
@@ -2803,6 +2618,48 @@ void Zombie::UpdateZombieSquashHead()
 		TakeDamage(1800, 9U);
 	}
 }
+void Zombie::UpdateZombieGatlingHead()
+{
+	if (!mHasHead)
+		return;
+
+	if (mPhaseCounter == 100)
+	{
+		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
+		aHeadReanim->PlayReanim("anim_shooting", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 38.0f);
+	}
+	else if (mPhaseCounter == 18 || mPhaseCounter == 35 || mPhaseCounter == 51 || mPhaseCounter == 68)
+	{
+		mApp->PlayFoley(FoleyType::FOLEY_THROW);
+
+		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
+		int aTrackIndex = aBodyReanim->FindTrackIndex("anim_head1");
+		ReanimatorTransform aTransform;
+		aBodyReanim->GetCurrentTransform(aTrackIndex, &aTransform);
+
+		float aOriginX = mPosX + aTransform.mTransX - 9.0f;
+		float aOriginY = mPosY + aTransform.mTransY + 6.0f;
+
+		if (mMindControlled)
+		{
+			aOriginX += 90.0f * mScaleZombie;
+			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_PEA);
+			aProjectile->mDamageRangeFlags = 1;
+		}
+		else
+		{
+			Projectile* aProjectile = mBoard->AddProjectile(aOriginX, aOriginY, mRenderOrder, mRow, ProjectileType::PROJECTILE_ZOMBIE_PEA);
+			aProjectile->mMotionType = ProjectileMotion::MOTION_BACKWARDS;
+		}
+	}
+	else if (mPhaseCounter == 0)
+	{
+		Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
+		aHeadReanim->PlayReanim("anim_head_idle", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 15.0f);
+		mPhaseCounter = 150;
+	}
+}
+
 
 void Zombie::BobsledCrash()
 {
@@ -3007,6 +2864,14 @@ ZombieID Zombie::SummonBackupDancer(int theRow, int thePosX)
 	if (!mBoard->RowCanHaveZombieType(theRow, ZombieType::ZOMBIE_BACKUP_DANCER))
 		return ZombieID::ZOMBIEID_NULL;
 
+	if (mMindControlled && thePosX < 20)
+		return ZombieID::ZOMBIEID_NULL;
+
+	
+
+
+
+
 	Zombie* aZombie = mBoard->AddZombie(ZombieType::ZOMBIE_BACKUP_DANCER, mFromWave);
 	if (aZombie == nullptr)
 		return ZombieID::ZOMBIEID_NULL;
@@ -3036,7 +2901,9 @@ ZombieID Zombie::SummonBackupDancer(int theRow, int thePosX)
 	mApp->PlayFoley(FoleyType::FOLEY_GRAVESTONE_RUMBLE);
 
 	return mBoard->ZombieGetID(aZombie);
+	
 }
+
 
 void Zombie::SummonBackupDancers()
 {
@@ -3705,7 +3572,6 @@ void Zombie::DropHead(unsigned int theDamageFlags)
 {
 	if (!CanLoseBodyParts() || !mHasHead)
 		return;
-		
 
 	if (mButteredCounter > 0)
 	{
@@ -3715,42 +3581,10 @@ void Zombie::DropHead(unsigned int theDamageFlags)
 
 	mHasHead = false;
 	SetupReanimForLostHead();
-	if (mZombieType == ZombieType::ZOMBIE_JACK_IN_THE_BOX && !TestBit(theDamageFlags, DamageFlags::DAMAGE_DOESNT_LEAVE_BODY))
-	{
-		mApp->PlayFoley(FoleyType::FOLEY_EXPLOSION);
-
-		int aPosX = mX + mWidth / 2;
-		int aPosY = mY + mHeight / 2;
-		if (mMindControlled)
-		{
-			mBoard->KillAllZombiesInRadius(mRow, aPosX, aPosY, JACK_IN_THE_BOX_ZOMBIE_RADIUS, 1, true, 127);
-		}
-		else
-		{
-			mBoard->KillAllZombiesInRadius(mRow, aPosX, aPosY, JACK_IN_THE_BOX_ZOMBIE_RADIUS, 1, true, 255);
-			mBoard->KillAllPlantsInRadius(aPosX, aPosY, JACK_IN_THE_BOX_PLANT_RADIUS);
-		}
-
-		mApp->AddPvzpParticle(aPosX, aPosY, Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_TOP, 0, 0), ParticleEffect::PARTICLE_JACKEXPLODE);
-		mBoard->ShakeBoard(4, -6);
-		DieNoLoot();
-
-		if (mApp->IsScaryPotterLevel())
-		{
-			mBoard->mChallenge->ScaryPotterJackExplode(aPosX, aPosY);
-		}
-		return;
-	}
 	if (TestBit(theDamageFlags, DamageFlags::DAMAGE_DOESNT_LEAVE_BODY))
 	{
 		return;
 	}
-		if (mZombieType == ZombieType::ZOMBIE_MOWER && mSpecialHeadReanimID != ReanimationID::REANIMATIONID_NULL)
-	{
-		mApp->RemoveReanimation(mSpecialHeadReanimID);
-		mSpecialHeadReanimID = ReanimationID::REANIMATIONID_NULL;
-	}
-
 
 	if (Zombie::IsZombotany(mZombieType))
 	{
@@ -4261,6 +4095,9 @@ void Zombie::UpdateZamboni()
 		mVelX -= 0.0005f;
 	}
 
+	if (mMindControlled)
+		return;
+
 	int anIceX = mPosX + 118;
 	if (mBoard->StageHasRoof())
 	{
@@ -4280,6 +4117,7 @@ void Zombie::UpdateZamboni()
 		}
 	}
 }
+
 
 void Zombie::UpdateYeti()
 {
@@ -4476,18 +4314,7 @@ void Zombie::CheckForZombieStep()
 	{
 		CheckSquish(ZombieAttackType::ATTACKTYPE_DRIVE_OVER);
 	}
-		else if (mZombieType == ZombieType::ZOMBIE_MOWER && !mMindControlled)
-	{
-		CheckSquish(ZombieAttackType::ATTACKTYPE_DRIVE_OVER);
-	}
-
-	else if (mZombieType == ZombieType::ZOMBIE_NEWSPAPER && mZombiePhase == ZombiePhase::PHASE_NEWSPAPER_MAD)
-	{
-		CheckSquish(ZombieAttackType::ATTACKTYPE_DRIVE_OVER);
-	}
 }
-
-
 
 void Zombie::UpdateZombiePosition()
 {
@@ -4697,8 +4524,12 @@ void Zombie::UpdateActions()
 	{
 		UpdateZombiePolevaulter();
 	}
-	if (mZombieType == ZombieType::ZOMBIE_CATAPULT)
-	{
+		if (mZombieType == ZombieType::ZOMBIE_CATAPULT)
+	
+		
+
+
+{
 		UpdateZombieCatapult();
 	}
 	if (mZombieType == ZombieType::ZOMBIE_DOLPHIN_RIDER)
@@ -4761,11 +4592,6 @@ void Zombie::UpdateActions()
 	{
 		UpdateZombiePeaHead();
 	}
-	if (mZombieType == ZombieType::ZOMBIE_SNOWPEA_HEAD)
-{
-    UpdateZombieSnowPeaHead();
-}
-
 	if (mZombieType == ZombieType::ZOMBIE_JALAPENO_HEAD)
 	{
 		UpdateZombieJalapenoHead();
@@ -4802,7 +4628,7 @@ void Zombie::CheckForBoardEdge()
 		aEdgeX = -130;
 	}
 
-	if (mX <= aEdgeX && mHasHead)
+	if (!mMindControlled && mX <= aEdgeX && mHasHead)
 	{
 		if (mApp->IsIZombieLevel())
 		{
@@ -5591,10 +5417,18 @@ void Zombie::UpdateReanim()
 			anOpposite = !anOpposite;
 		}
 	}
-	if (anOpposite)
+		if (anOpposite)
 	{
-		anOffsetX += 90.0f * mScaleZombie;
+		if (mZombieType == ZombieType::ZOMBIE_BOSS)
+		{
+			anOffsetX += 800.0f * mScaleZombie;
+		}
+		else
+		{
+			anOffsetX += 90.0f * mScaleZombie;
+		}
 	}
+
 
 	aBodyReanim->mOverlayMatrix.m10 = 0.0f;
 	aBodyReanim->mOverlayMatrix.m20 = 0.0f;
@@ -6688,36 +6522,53 @@ Plant* Zombie::FindPlantTarget(ZombieAttackType theAttackType)
 
 Zombie* Zombie::FindZombieTarget()
 {
-	if (mZombiePhase == ZombiePhase::PHASE_DIGGER_TUNNELING)
+	if (IsDeadOrDying())
 		return nullptr;
 
 	Rect aAttackRect = GetZombieAttackRect();
+	Zombie* aBestTarget = nullptr;
 
 	for (Zombie* aZombie : mBoard->mZombies)
 	{
-		if (aZombie->mDead)
+		if (aZombie->mDead || aZombie == this || aZombie->IsDeadOrDying())
 			continue;
-		if (mMindControlled != aZombie->mMindControlled &&
-			!aZombie->IsFlying() &&
-			aZombie->mZombiePhase != ZombiePhase::PHASE_DIGGER_TUNNELING &&
-			aZombie->mZombiePhase != ZombiePhase::PHASE_BUNGEE_DIVING &&
-			aZombie->mZombiePhase != ZombiePhase::PHASE_BUNGEE_DIVING_SCREAMING &&
-			aZombie->mZombiePhase != ZombiePhase::PHASE_BUNGEE_RISING &&
-			aZombie->mZombieHeight != ZombieHeight::HEIGHT_GETTING_BUNGEE_DROPPED &&
-			!aZombie->IsDeadOrDying() &&
-			aZombie->mRow == mRow)
+
+		// Враг ищет загипнотизированных, загипнотизированный — врагов
+		if (aZombie->mMindControlled == mMindControlled)
+			continue;
+
+		// Для Зомбосса игнорируем проверку линии (mRow), так как он закрывает все ряды
+		if (aZombie->mZombieType != ZombieType::ZOMBIE_BOSS)
 		{
-			Rect aZombieRect = aZombie->GetZombieRect();
-			int aOverlap = GetRectOverlap(aAttackRect, aZombieRect);
-			if (aOverlap >= 20 || (aOverlap >= 0 && aZombie->mIsEating))
+			if (aZombie->mRow != mRow)
+				continue;
+		}
+		else
+		{
+			// Союзный Зомбосс стоит слева (X = 10..100). Останавливаем врагов перед ним:
+			if (aZombie->mMindControlled && !mMindControlled)
 			{
-				return aZombie;
+				if (aAttackRect.mX <= 115 && aAttackRect.mX + aAttackRect.mWidth >= 10)
+				{
+					return aZombie;
+				}
+			}
+			continue;
+		}
+
+		Rect aTargetRect = aZombie->GetZombieRect();
+		if (GetRectOverlap(aAttackRect, aTargetRect) > 0)
+		{
+			if (aBestTarget == nullptr || aZombie->mPosX > aBestTarget->mPosX)
+			{
+				aBestTarget = aZombie;
 			}
 		}
 	}
 
-	return nullptr;
+	return aBestTarget;
 }
+
 
 void Zombie::SquishAllInSquare(int theX, int theY, ZombieAttackType theAttackType)
 {
@@ -6801,6 +6652,27 @@ void Zombie::CatapultDeath(unsigned int theDamageFlags)
 void Zombie::CheckSquish(ZombieAttackType theAttackType)
 {
 	Rect aAttackRect = GetZombieAttackRect();
+
+	if (mMindControlled)
+	{
+		for (Zombie* aZombie : mBoard->mZombies)
+		{
+			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this || aZombie->IsDeadOrDying())
+				continue;
+			if (aZombie->mZombieType == ZombieType::ZOMBIE_BOSS || aZombie->IsFlying() || aZombie->mZombiePhase == ZombiePhase::PHASE_DIGGER_TUNNELING)
+				continue;
+
+			if (aZombie->mRow == mRow)
+			{
+				Rect aZombieRect = aZombie->GetZombieRect();
+				if (GetRectOverlap(aAttackRect, aZombieRect) >= 20)
+				{
+					aZombie->TakeDamage(1800, 18U);
+				}
+			}
+		}
+		return;
+	}
 
 	for (Plant* aPlant : mBoard->mPlants)
 	{
@@ -7016,11 +6888,10 @@ void Zombie::StartWalkAnim(int theBlendTime)
 	else
 	{
 		int aWalkAnimVariant = Rand(2);
-				if (mZombieType == ZombieType::ZOMBIE_PEA_HEAD || mZombieType == ZombieType::ZOMBIE_SNOWPEA_HEAD)
+		if (mZombieType == ZombieType::ZOMBIE_PEA_HEAD)
 		{
 			aWalkAnimVariant = 0;
 		}
-
 		if (mZombieType == ZombieType::ZOMBIE_FLAG)
 		{
 			aWalkAnimVariant = 0;
@@ -7065,11 +6936,9 @@ void Zombie::CheckIfPreyCaught()
 {
 	if (mZombieType == ZombieType::ZOMBIE_BUNGEE ||
 		mZombieType == ZombieType::ZOMBIE_GARGANTUAR ||
-		mZombieType == ZombieType::ZOMBIE_MOWER ||
 		mZombieType == ZombieType::ZOMBIE_REDEYE_GARGANTUAR ||
 		mZombieType == ZombieType::ZOMBIE_ZAMBONI ||
 		mZombieType == ZombieType::ZOMBIE_CATAPULT ||
-		(mZombieType == ZombieType::ZOMBIE_NEWSPAPER && mZombiePhase == ZombiePhase::PHASE_NEWSPAPER_MAD) ||
 		mZombieType == ZombieType::ZOMBIE_BOSS ||
 		IsBouncingPogo() ||
 		IsBobsledTeamWithSled() ||
@@ -7259,7 +7128,15 @@ void Zombie::StartMindControlled()
 			}
 		}
 
-		mRelatedZombieID = ZombieID::ZOMBIEID_NULL;
+				mRelatedZombieID = ZombieID::ZOMBIEID_NULL;
+	}
+	else if (mZombieType == ZombieType::ZOMBIE_BOSS)
+	{
+		mZombieRect = Rect(10, 80, 90, 430);
+		if (mZombiePhase == ZombiePhase::PHASE_BOSS_ENTER)
+		{
+			BossPlayIdle();
+		}
 	}
 	else
 	{
@@ -7322,7 +7199,7 @@ void Zombie::EatPlant(Plant* thePlant)
 	{
 		triggered = true;
 	}
-	if (thePlant->mSeedType == SeedType::SEED_ICESHROOM  && !thePlant->mIsAsleep)
+	if (thePlant->mSeedType == SeedType::SEED_ICESHROOM && !thePlant->mIsAsleep)
 	{
 		triggered = true;
 	}
@@ -7335,23 +7212,29 @@ void Zombie::EatPlant(Plant* thePlant)
 	if (mChilledCounter > 0 && mZombieAge % 2 == 1)
 		return;
 
+	int aDamage = DAMAGE_PER_EAT;
+	if (mZombieType == ZombieType::ZOMBIE_NEWSPAPER && mZombiePhase == ZombiePhase::PHASE_NEWSPAPER_MAD)
+	{
+		aDamage *= 3;
+	}
+
 	if (mApp->IsIZombieLevel() && thePlant->mSeedType == SeedType::SEED_SUNFLOWER)
 	{
 		int aStageBeforeChew = thePlant->mPlantHealth / 40;
-		int aStageAfterChew = (thePlant->mPlantHealth - DAMAGE_PER_EAT) / 40;
-		if (aStageAfterChew < aStageBeforeChew || thePlant->mPlantHealth - DAMAGE_PER_EAT <= 0)  // if this chew lowers the plant's health by at least one stage
+		int aStageAfterChew = (thePlant->mPlantHealth - aDamage) / 40;
+		if (aStageAfterChew < aStageBeforeChew || thePlant->mPlantHealth - aDamage <= 0)  // if this chew lowers the plant's health by at least one stage
 		{
 			mBoard->AddCoin(thePlant->mX, thePlant->mY, CoinType::COIN_SUN, CoinMotion::COIN_MOTION_FROM_PLANT);
 		}
 	}
 
-	thePlant->mPlantHealth -= DAMAGE_PER_EAT;
+	thePlant->mPlantHealth -= aDamage;
 	thePlant->mRecentlyEatenCountdown = 50;
 	if (mApp->IsIZombieLevel() && mJustGotShotCounter < -500)
 	{
 		if (thePlant->mSeedType == SeedType::SEED_WALLNUT || thePlant->mSeedType == SeedType::SEED_TALLNUT || thePlant->mSeedType == SeedType::SEED_PUMPKINSHELL)
 		{
-			thePlant->mPlantHealth -= DAMAGE_PER_EAT;
+			thePlant->mPlantHealth -= aDamage;
 		}
 	}
 
@@ -7375,13 +7258,23 @@ void Zombie::EatPlant(Plant* thePlant)
 
 void Zombie::EatZombie(Zombie* theZombie)
 {
-	theZombie->TakeDamage(DAMAGE_PER_EAT, 9U);
+	if (theZombie == nullptr || theZombie->IsDeadOrDying())
+		return;
+
 	StartEating();
-	if (theZombie->mBodyHealth <= 0)
+
+	if (mChilledCounter > 0 && mZombieAge % 2 == 1)
+		return;
+
+	int aDamage = DAMAGE_PER_EAT;
+	if (mZombieType == ZombieType::ZOMBIE_NEWSPAPER && mZombiePhase == ZombiePhase::PHASE_NEWSPAPER_MAD)
 	{
-		mApp->PlaySample(SOUND_GULP);
+		aDamage *= 3;
 	}
+
+	theZombie->TakeDamage(aDamage, 0U);
 }
+
 
 bool Zombie::TrySpawnLevelAward()
 {
@@ -7390,9 +7283,18 @@ bool Zombie::TrySpawnLevelAward()
 		return false;
 	}
 
-	if (mApp->IsFinalBossLevel())
+		Zombie* aBoss = mBoard->GetBossZombie();
+	if (aBoss && !aBoss->mDead && !aBoss->mMindControlled && mZombieType != ZombieType::ZOMBIE_BOSS)
 	{
-		if (mZombieType != ZombieType::ZOMBIE_BOSS)
+		return false;
+	
+
+	}
+
+	if (mApp->IsFinalBossLevel())
+
+	{
+		if (mZombieType != ZombieType::ZOMBIE_BOSS || mMindControlled)
 		{
 			return false;
 		}
@@ -7929,24 +7831,14 @@ void Zombie::DropHelm(unsigned int theDamageFlags)
 		ReanimShowPrefix("anim_hair", RENDER_GROUP_NORMAL);
 		aEffect = ParticleEffect::PARTICLE_ZOMBIE_TRAFFIC_CONE;
 	}
-			else if (mHelmType == HelmType::HELMTYPE_PAIL)
+	else if (mHelmType == HelmType::HELMTYPE_PAIL)
 	{
-		if (mZombieType == ZombieType::ZOMBIE_LADDER)
-		{
-			GetTrackPosition("anim_head1", aPosX, aPosY);
-			mApp->RemoveReanimation(mZombatarHeadReanimID);
-			mZombatarHeadReanimID = ReanimationID::REANIMATIONID_NULL;
-		}
-		else
-		{
-			GetTrackPosition("anim_bucket", aPosX, aPosY);
-			ReanimShowPrefix("anim_bucket", RENDER_GROUP_HIDDEN);
-			ReanimShowPrefix("anim_hair", RENDER_GROUP_NORMAL);
-		}
+		GetTrackPosition("anim_bucket", aPosX, aPosY);
+		ReanimShowPrefix("anim_bucket", RENDER_GROUP_HIDDEN);
+		ReanimShowPrefix("anim_hair", RENDER_GROUP_NORMAL);
 		aEffect = ParticleEffect::PARTICLE_ZOMBIE_PAIL;
 	}
 	else if (mHelmType == HelmType::HELMTYPE_FOOTBALL)
-
 	{
 		GetTrackPosition("zombie_football_helmet", aPosX, aPosY);
 		ReanimShowPrefix("zombie_football_helmet", RENDER_GROUP_HIDDEN);
@@ -8006,33 +7898,17 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
 		{
 			aBodyReanim->SetImageOverride("anim_cone", IMAGE_REANIM_ZOMBIE_CONE3);
 		}
-				else if (mHelmType == HelmType::HELMTYPE_PAIL && aDamageIndexAfterDamage == 1)
+		else if (mHelmType == HelmType::HELMTYPE_PAIL && aDamageIndexAfterDamage == 1)
 		{
-			if (mZombieType == ZombieType::ZOMBIE_LADDER)
-			{
-				Reanimation* aBucketReanim = mApp->ReanimationTryToGet(mZombatarHeadReanimID);
-				if (aBucketReanim) aBucketReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET2);
-			}
-			else if (aBodyReanim)
-			{
-				aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET2);
-			}
+			aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET2);
 		}
 		else if (mHelmType == HelmType::HELMTYPE_PAIL && aDamageIndexAfterDamage == 2)
 		{
-			if (mZombieType == ZombieType::ZOMBIE_LADDER)
-			{
-				Reanimation* aBucketReanim = mApp->ReanimationTryToGet(mZombatarHeadReanimID);
-				if (aBucketReanim) aBucketReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET3);
-			}
-			else
-			{
-				PVZP_ASSERT(aBodyReanim);
-				aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET3);
-			}
+			PVZP_ASSERT(aBodyReanim);
+			aBodyReanim->SetImageOverride("anim_bucket", IMAGE_REANIM_ZOMBIE_BUCKET3);
 		}
 		else if (mHelmType == HelmType::HELMTYPE_DIGGER && aDamageIndexAfterDamage == 1)
- {
+		{
 			PVZP_ASSERT(aBodyReanim);
 			aBodyReanim->SetImageOverride("Zombie_digger_hardhat", IMAGE_REANIM_ZOMBIE_DIGGER_HARDHAT2);
 		}
@@ -8051,20 +7927,16 @@ int Zombie::TakeHelmDamage(int theDamage, unsigned int theDamageFlags)
 			PVZP_ASSERT(aBodyReanim);
 			aBodyReanim->SetImageOverride("zombie_football_helmet", IMAGE_REANIM_ZOMBIE_FOOTBALL_HELMET3);
 		}
-
-		
-					else if (mHelmType == HelmType::HELMTYPE_WALLNUT && aDamageIndexAfterDamage == 1)
+		else if (mHelmType == HelmType::HELMTYPE_WALLNUT && aDamageIndexAfterDamage == 1)
 		{
-			Reanimation* aHeadReanim = mApp->ReanimationTryToGet(mZombieType == ZombieType::ZOMBIE_FLAG ? mZombatarHeadReanimID : mSpecialHeadReanimID);
-			if (aHeadReanim) aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED1);
+			Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
+			aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED1);
 		}
 		else if (mHelmType == HelmType::HELMTYPE_WALLNUT && aDamageIndexAfterDamage == 2)
 		{
-			Reanimation* aHeadReanim = mApp->ReanimationTryToGet(mZombieType == ZombieType::ZOMBIE_FLAG ? mZombatarHeadReanimID : mSpecialHeadReanimID);
-			if (aHeadReanim) aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED2);
+			Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
+			aHeadReanim->SetImageOverride("anim_face", IMAGE_REANIM_WALLNUT_CRACKED2);
 		}
-
-
 		else if (mHelmType == HelmType::HELMTYPE_TALLNUT && aDamageIndexAfterDamage == 1)
 		{
 			Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
@@ -8221,9 +8093,10 @@ void Zombie::TakeBodyDamage(int theDamage, unsigned int theDamageFlags)
 			}
 		}
 
-		if (aBodyHealthOrigin >= mBodyMaxHealth / BOSS_FLASH_HEALTH_FRACTION && mBodyHealth < mBodyMaxHealth / BOSS_FLASH_HEALTH_FRACTION)
+				if (aBodyHealthOrigin >= mBodyMaxHealth / BOSS_FLASH_HEALTH_FRACTION && mBodyHealth < mBodyMaxHealth / BOSS_FLASH_HEALTH_FRACTION)
 		{
-			mApp->AddPvzpParticle(770.0f, 260.0f, Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_TOP, 0, 0), ParticleEffect::PARTICLE_BOSS_EXPLOSION);
+			float aExplodeX = mMindControlled ? 30.0f : 770.0f;
+			mApp->AddPvzpParticle(aExplodeX, 260.0f, Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_TOP, 0, 0), ParticleEffect::PARTICLE_BOSS_EXPLOSION);
 			mApp->PlayFoley(FoleyType::FOLEY_BOSS_EXPLOSION_SMALL);
 			ApplyBossSmokeParticles(true);
 		}
@@ -8310,7 +8183,7 @@ Zombie::~Zombie()
 
 bool Zombie::CanBeChilled()
 {
-	if (mZombieType == ZombieType::ZOMBIE_ZAMBONI || mZombieType == ZombieType::ZOMBIE_NEWSPAPER || IsBobsledTeamWithSled())
+	if (mZombieType == ZombieType::ZOMBIE_ZAMBONI || IsBobsledTeamWithSled())
 		return false;
 
 	if (IsDeadOrDying())
@@ -8546,7 +8419,6 @@ bool Zombie::IsZombotany(ZombieType theZombieType)
 {
 	return
 		theZombieType == ZombieType::ZOMBIE_PEA_HEAD ||
-		theZombieType == ZombieType::ZOMBIE_SNOWPEA_HEAD ||
 		theZombieType == ZombieType::ZOMBIE_WALLNUT_HEAD ||
 		theZombieType == ZombieType::ZOMBIE_TALLNUT_HEAD ||
 		theZombieType == ZombieType::ZOMBIE_JALAPENO_HEAD ||
@@ -8558,7 +8430,6 @@ bool Zombie::ZombieTypeCanGoInPool(ZombieType theZombieType)
 {
 	return
 		theZombieType == ZombieType::ZOMBIE_NORMAL ||
-		theZombieType == ZombieType::ZOMBIE_SNOWPEA_HEAD ||
 		theZombieType == ZombieType::ZOMBIE_TRAFFIC_CONE ||
 		theZombieType == ZombieType::ZOMBIE_PAIL ||
 		theZombieType == ZombieType::ZOMBIE_FLAG ||
@@ -8776,8 +8647,7 @@ void Zombie::RemoveButter()
 		Reanimation* aHeadReanim = mApp->ReanimationTryToGet(mSpecialHeadReanimID);
 		if (aHeadReanim)
 		{
-						if ((mZombieType == ZombieType::ZOMBIE_PEA_HEAD || mZombieType == ZombieType::ZOMBIE_SNOWPEA_HEAD) && aHeadReanim->IsAnimPlaying("anim_shooting"))
-
+			if (mZombieType == ZombieType::ZOMBIE_PEA_HEAD && aHeadReanim->IsAnimPlaying("anim_shooting"))
 			{
 				aHeadReanim->mAnimRate = 35.0f;
 			}
@@ -9195,12 +9065,6 @@ void Zombie::PlayDeathAnim(unsigned int theDamageFlags)
 		DieNoLoot();
 		return;
 	}
-		if (mZombieType == ZombieType::ZOMBIE_MOWER && mSpecialHeadReanimID != ReanimationID::REANIMATIONID_NULL)
-	{
-		mApp->RemoveReanimation(mSpecialHeadReanimID);
-		mSpecialHeadReanimID = ReanimationID::REANIMATIONID_NULL;
-	}
-
 	if (mZombiePhase == ZombiePhase::PHASE_SNORKEL_INTO_POOL || mZombiePhase == ZombiePhase::PHASE_SNORKEL_WALKING)
 	{
 		DieNoLoot();
@@ -9396,12 +9260,10 @@ void Zombie::UpdateDeath()
 
 		case ZombieType::ZOMBIE_NORMAL:
 		case ZombieType::ZOMBIE_FLAG:
-		case ZombieType::ZOMBIE_MOWER:
 		case ZombieType::ZOMBIE_TRAFFIC_CONE:
 		case ZombieType::ZOMBIE_PAIL:
 		case ZombieType::ZOMBIE_DOOR:
 		case ZombieType::ZOMBIE_PEA_HEAD:
-		case ZombieType::ZOMBIE_SNOWPEA_HEAD:
 		case ZombieType::ZOMBIE_WALLNUT_HEAD:
 		case ZombieType::ZOMBIE_TALLNUT_HEAD:
 		case ZombieType::ZOMBIE_JALAPENO_HEAD:
@@ -9508,7 +9370,7 @@ void Zombie::UpdateDeath()
 			aBodyReanim->ShouldTriggerTimedEvent(0.61f) ||
 			aBodyReanim->ShouldTriggerTimedEvent(0.71f))
 		{
-			float aExplosionPosX = RandRangeFloat(600.0f, 750.0f);
+						float aExplosionPosX = mMindControlled ? RandRangeFloat(50.0f, 200.0f) : RandRangeFloat(600.0f, 750.0f);
 			float aExplosionPosY = RandRangeFloat(50.0f, 300.0f);
 			mApp->AddPvzpParticle(aExplosionPosX, aExplosionPosY, static_cast<int>(RenderLayer::RENDER_LAYER_TOP), ParticleEffect::PARTICLE_BOSS_EXPLOSION);
 			mApp->PlayFoley(FoleyType::FOLEY_BOSS_EXPLOSION_SMALL);
@@ -10023,11 +9885,11 @@ void Zombie::DrawBossBackArm(Graphics* g, const ZombieDrawPosition& theDrawPos)
 	if (mZombiePhase == PHASE_BOSS_DROP_RV)
 	{
 		aImageOffsetY = (mTargetRow - 1) * 85.0f - mTargetCol * 20.0f;
-		aImageOffsetX = mTargetCol * 80.0f;
+		aImageOffsetX = mMindControlled ? ((8 - mTargetCol) * 80.0f) : (mTargetCol * 80.0f);
 	}
 	else if (mZombiePhase == PHASE_BOSS_BUNGEES_ENTER || mZombiePhase == PHASE_BOSS_BUNGEES_DROP || mZombiePhase == PHASE_BOSS_BUNGEES_LEAVE)
 	{
-		aImageOffsetX = mTargetCol * 80.0f - 23.0f;
+		aImageOffsetX = mMindControlled ? ((8 - mTargetCol) * 80.0f - 23.0f) : (mTargetCol * 80.0f - 23.0f);
 	}
 
 	Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
@@ -10038,12 +9900,13 @@ void Zombie::DrawBossBackArm(Graphics* g, const ZombieDrawPosition& theDrawPos)
 	aBodyReanim->mOverlayMatrix.m12 -= aImageOffsetY;
 }
 
+
 void Zombie::BossRVAttack()
 {
 	RemoveColdEffects();
 	mZombiePhase = ZombiePhase::PHASE_BOSS_DROP_RV;
-	mTargetRow = RandRangeInt(0, mBoard->StageHas6Rows() ? 4 : 3);  // pool boss compatibility
-	mTargetCol = RandRangeInt(0, 2);
+	mTargetRow = RandRangeInt(0, mBoard->StageHas6Rows() ? 4 : 3);
+	mTargetCol = mMindControlled ? RandRangeInt(5, 7) : RandRangeInt(0, 2);
 
 	PlayZombieReanim("anim_RV_1", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 16.0f);
 	mApp->PlayFoley(FoleyType::FOLEY_HYDRAULIC_SHORT);
@@ -10057,8 +9920,8 @@ void Zombie::BossRVLanding()
 		{
 			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this)
 				continue;
-			int aCol = mBoard->PixelToGridXKeepOnBoard(aZombie->mPosX + 40.0f, aZombie->mPosY);
-			if (aZombie->mRow >= mTargetRow && aZombie->mRow <= mTargetRow + 1 && aCol >= mTargetCol && aCol <= mTargetCol + 2)
+			int aZombieCol = mBoard->PixelToGridX(aZombie->mPosX + 40.0f, aZombie->mPosY);
+			if (aZombie->mRow >= mTargetRow && aZombie->mRow <= mTargetRow + 1 && aZombieCol >= mTargetCol && aZombieCol <= mTargetCol + 2)
 			{
 				aZombie->TakeDamage(1800, 18U);
 			}
@@ -10110,7 +9973,7 @@ void Zombie::BossSpawnAttack()
 		mSummonCounter = RandRangeInt(150, 250);
 	}
 
-	mTargetRow = mBoard->PickRowForNewZombie(ZombieType::ZOMBIE_NORMAL);
+	mTargetRow = 1; // 2-я линия сверху (индекс 1)
 
 	const char* aTrackName;
 	switch (mTargetRow)
@@ -10120,7 +9983,7 @@ void Zombie::BossSpawnAttack()
 	case 2:     aTrackName = "anim_spawn_3";    break;
 	case 3:     aTrackName = "anim_spawn_4";    break;
 	case 4:     aTrackName = "anim_spawn_5";    break;
-	default:    aTrackName = "anim_spawn_5";    break;  // compromise fix for the pool-stage spawn crash without editing the animation
+	default:    aTrackName = "anim_spawn_5";    break;
 	}
 	PlayZombieReanim(aTrackName, ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 12.0f);
 	mApp->PlayFoley(FoleyType::FOLEY_HYDRAULIC_SHORT);
@@ -10128,46 +9991,38 @@ void Zombie::BossSpawnAttack()
 
 void Zombie::BossSpawnContact()
 {
-	ZombieType aZombieType;
-	if (mZombieAge < 3500)
-	{
-		aZombieType = ZombieType::ZOMBIE_NORMAL;
-	}
-	else if (mZombieAge < 8000)
-	{
-		aZombieType = ZombieType::ZOMBIE_TRAFFIC_CONE;
-	}
-	else if (mZombieAge < 12500)
-	{
-		aZombieType = ZombieType::ZOMBIE_PAIL;
-	}
-	else
-	{
-		int aZombieTypeCount = std::size(gBossZombieList);
-		if (mTargetRow == 0)
-		{
-			PVZP_ASSERT(gBossZombieList[aZombieTypeCount - 1] == ZombieType::ZOMBIE_GARGANTUAR);
-			aZombieTypeCount--;
-		}
+	int aZombieTypeCount = std::size(gBossZombieList);
+	int aSpawnRow = 1; // 2-я линия сверху (индекс 1)
 
-		aZombieType = PvzpPickFromArray(gBossZombieList, aZombieTypeCount);
-	}
+	ZombieType aZombieType = PvzpPickFromArray(gBossZombieList, aZombieTypeCount);
 
-	Zombie* aZombie = mBoard->AddZombieInRow(aZombieType, mTargetRow, 0);
+	Zombie* aZombie = mBoard->AddZombieInRow(aZombieType, aSpawnRow, 0);
 	if (aZombie)
 	{
 		if (mMindControlled)
 		{
+			aZombie->mPosX = RandRangeFloat(220.0f, 520.0f);
+			aZombie->SetRow(aSpawnRow);
+			aZombie->mPosY = aZombie->GetPosYBasedOnRow(aSpawnRow);
+			aZombie->mX = static_cast<int>(aZombie->mPosX);
+			aZombie->mY = static_cast<int>(aZombie->mPosY);
 			aZombie->StartMindControlled();
-			aZombie->mPosX = 100.0f; // Спавн на левой стороне игрока (или оставьте 600.0f, если хотите чтобы шли справа)
+			aZombie->UpdateReanim();
 		}
 		else
 		{
 			aZombie->mPosX = 600.0f;
 		}
+
+		if (aZombie->mZombieType == ZombieType::ZOMBIE_DANCER)
+		{
+			aZombie->mZombiePhase = ZombiePhase::PHASE_DANCER_SNAPPING_FINGERS;
+			aZombie->mPhaseCounter = 0;
+			aZombie->PlayZombieReanim("anim_point", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 0, 24.0f);
+			aZombie->PickRandomSpeed();
+		}
 	}
 }
-
 
 void Zombie::BossStompAttack()
 {
@@ -10212,8 +10067,8 @@ bool Zombie::BossCanStompRow(int theRow)
 		{
 			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this)
 				continue;
-			int aCol = mBoard->PixelToGridXKeepOnBoard(aZombie->mPosX + 40.0f, aZombie->mPosY);
-			if (aZombie->mRow >= theRow && aZombie->mRow <= theRow + 1 && aCol >= 5)
+			int aZombieCol = mBoard->PixelToGridX(aZombie->mPosX + 40.0f, aZombie->mPosY);
+			if (aZombie->mRow >= theRow && aZombie->mRow <= theRow + 1 && aZombieCol >= 5)
 			{
 				return true;
 			}
@@ -10241,8 +10096,8 @@ void Zombie::BossStompContact()
 		{
 			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this)
 				continue;
-			int aCol = mBoard->PixelToGridXKeepOnBoard(aZombie->mPosX + 40.0f, aZombie->mPosY);
-			if (aZombie->mRow >= mTargetRow && aZombie->mRow <= mTargetRow + 1 && aCol >= 5)
+			int aZombieCol = mBoard->PixelToGridX(aZombie->mPosX + 40.0f, aZombie->mPosY);
+			if (aZombie->mRow >= mTargetRow && aZombie->mRow <= mTargetRow + 1 && aZombieCol >= 5)
 			{
 				aZombie->TakeDamage(1800, 18U);
 			}
@@ -10265,14 +10120,12 @@ void Zombie::BossStompContact()
 	mApp->PlayFoley(FoleyType::FOLEY_THUMP);
 }
 
-
-
 void Zombie::BossBungeeAttack()
 {
 	RemoveColdEffects();
 	mZombiePhase = ZombiePhase::PHASE_BOSS_BUNGEES_ENTER;
 	mBossBungeeCounter = RandRangeInt(4000, 5000);
-	mTargetCol = RandRangeInt(0, 2);
+	mTargetCol = mMindControlled ? RandRangeInt(3, 6) : RandRangeInt(0, 2);
 
 	PlayZombieReanim("anim_bungee_1_enter", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 12.0f);
 	mApp->PlayFoley(FoleyType::FOLEY_HYDRAULIC_SHORT);
@@ -10286,23 +10139,16 @@ void Zombie::BossBungeeSpawn()
 	for (int i = 0; i < NUM_BOSS_BUNGEES; i++)
 	{
 		Zombie* aZombie = mBoard->AddZombieInRow(ZombieType::ZOMBIE_BUNGEE, 0, 0);
-		if (mMindControlled)
+		if (aZombie)
 		{
-			aZombie->StartMindControlled();
-			ZombieType aDropType = PvzpPickFromArray(gBossZombieList, std::size(gBossZombieList));
-			Zombie* aDropped = mBoard->AddZombieInRow(aDropType, RandRangeInt(0, mBoard->StageHas6Rows() ? 5 : 4), 0);
-			if (aDropped)
+			if (mMindControlled)
 			{
-				aDropped->StartMindControlled();
-				aZombie->BungeeDropZombie(aDropped, mTargetCol + i, aDropped->mRow);
+				aZombie->StartMindControlled();
 			}
-		}
-		else
-		{
 			aZombie->PickBungeeZombieTarget(mTargetCol + i);
+			aZombie->mAltitude = aZombie->mPosY - 30.0f;
+			mFollowerZombieID[i] = mBoard->ZombieGetID(aZombie);
 		}
-		aZombie->mAltitude = aZombie->mPosY - 30.0f;
-		mFollowerZombieID[i] = mBoard->ZombieGetID(aZombie);
 	}
 }
 
@@ -10360,7 +10206,7 @@ void Zombie::BossHeadSpit()
 	}
 
 	mZombiePhase = ZombiePhase::PHASE_BOSS_HEAD_SPIT;
-	mFireballRow = RandRangeInt(0, mBoard->StageHas6Rows() ? 5 : 4);  // pool boss compatibility
+	mFireballRow = RandRangeInt(0, mBoard->StageHas6Rows() ? 5 : 4);
 	mIsFireBall = RandRangeInt(0, 1) == 0;
 
 	const char* aTrackName;
@@ -10371,7 +10217,7 @@ void Zombie::BossHeadSpit()
 	case 2:     aTrackName = "anim_head_attack_3";      break;
 	case 3:     aTrackName = "anim_head_attack_4";      break;
 	case 4:     aTrackName = "anim_head_attack_5";      break;
-	default:    aTrackName = "anim_head_attack_5";      break;  // compromise fix for the pool-stage ball spit without editing the animation
+	default:    aTrackName = "anim_head_attack_5";      break;
 	}
 	PlayZombieReanim(aTrackName, ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 20, 12.0f);
 
@@ -10393,13 +10239,10 @@ void Zombie::BossHeadSpit()
 
 void Zombie::BossDestroyIceballInRow()
 {
-	//if (theRow != mFireballRow)  // the row check happens at the call site, so theRow is no longer a parameter
-	//    return;
-
 	Reanimation* aFireBallReanim = mApp->ReanimationTryToGet(mBossFireBallReanimID);
 	if (aFireBallReanim && !mIsFireBall)
 	{
-		float aPosX = aFireBallReanim->mOverlayMatrix.m02 + 80.0f;
+		float aPosX = aFireBallReanim->mOverlayMatrix.m02 + (mMindControlled ? -75.0f : 80.0f);
 		float aPosY = aFireBallReanim->mOverlayMatrix.m12 + 80.0f;
 		mApp->AddPvzpParticle(aPosX, aPosY, 400000, ParticleEffect::PARTICLE_ICEBALL_DEATH);
 
@@ -10414,7 +10257,7 @@ void Zombie::BossDestroyFireball()
 	Reanimation* aFireBallReanim = mApp->ReanimationTryToGet(mBossFireBallReanimID);
 	if (aFireBallReanim && mIsFireBall)
 	{
-		float aPosX = aFireBallReanim->mOverlayMatrix.m02 + 80.0f;
+		float aPosX = aFireBallReanim->mOverlayMatrix.m02 + (mMindControlled ? -75.0f : 80.0f);
 		float aPosY = aFireBallReanim->mOverlayMatrix.m12 + 40.0f;
 		for (int i = 0; i < 6; i++)
 		{
@@ -10431,26 +10274,22 @@ void Zombie::BossDestroyFireball()
 	}
 }
 
+
 void Zombie::BossHeadSpitEffect()
 {
+	Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
+	int aTrackIndex = aBodyReanim->FindTrackIndex("Boss_jaw");
+	ReanimatorTransform aTransform;
+	aBodyReanim->GetCurrentTransform(aTrackIndex, &aTransform);
+	float aFlamePosX = mMindControlled ? (800.0f - aTransform.mTransX - 100.0f) : (mPosX + aTransform.mTransX + 100.0f);
+	float aFlamePosY = mPosY + aTransform.mTransY + 50.0f;
+
 	if (mIsFireBall)
 	{
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		int aTrackIndex = aBodyReanim->FindTrackIndex("Boss_jaw");
-		ReanimatorTransform aTransform;
-		aBodyReanim->GetCurrentTransform(aTrackIndex, &aTransform);
-		float aFlamePosX = mPosX + aTransform.mTransX + 100.0f;
-		float aFlamePosY = mPosY + aTransform.mTransY + 50.0f;
 		mApp->AddPvzpParticle(aFlamePosX, aFlamePosY, mRenderOrder + 2, ParticleEffect::PARTICLE_ZOMBIE_BOSS_FIREBALL);
 	}
 	else
 	{
-		Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
-		int aTrackIndex = aBodyReanim->FindTrackIndex("Boss_jaw");
-		ReanimatorTransform aTransform;
-		aBodyReanim->GetCurrentTransform(aTrackIndex, &aTransform);
-		float aFlamePosX = mPosX + aTransform.mTransX + 100.0f;
-		float aFlamePosY = mPosY + aTransform.mTransY + 50.0f;
 		PvzpParticleSystem* aParticle = mApp->AddPvzpParticle(aFlamePosX, aFlamePosY, mRenderOrder + 2, ParticleEffect::PARTICLE_ZOMBIE_BOSS_FIREBALL);
 		if (aParticle)
 		{
@@ -10465,8 +10304,8 @@ void Zombie::BossHeadSpitContact()
 {
 	PVZP_ASSERT(!mApp->ReanimationTryToGet(mBossFireBallReanimID));
 
-	float aStartX = mMindControlled ? 40.0f : 455.0f;
-	float aPosY = mBoard->GetPosYBasedOnRow(aStartX, mFireballRow) - 90.0f;
+	float aStartX = mMindControlled ? 100.0f : 455.0f;
+	float aPosY = mBoard->GetPosYBasedOnRow(550.0f, mFireballRow) - 90.0f;
 	Reanimation* aFireBallReanim;
 	if (mIsFireBall)
 	{
@@ -10486,7 +10325,7 @@ void Zombie::BossHeadSpitContact()
 
 	if (mMindControlled)
 	{
-		aFireBallReanim->OverrideScale(-1.0f, 1.0f);
+		aFireBallReanim->mOverlayMatrix.m00 = -1.0f;
 		aFireBallReanim->mOverlayMatrix.m02 += 150.0f;
 	}
 
@@ -10494,6 +10333,7 @@ void Zombie::BossHeadSpitContact()
 	mApp->ReanimationTryToGet(mSpecialHeadReanimID)->PlayReanim("anim_laugh", ReanimLoopType::REANIM_LOOP, 20, 18.0f);
 	mApp->PlayFoley(FoleyType::FOLEY_HYDRAULIC_SHORT);
 }
+
 
 void Zombie::UpdateBossFireball()
 {
@@ -10512,11 +10352,12 @@ void Zombie::UpdateBossFireball()
 	}
 
 	float aPosX = aFireballReanim->mOverlayMatrix.m02;
-	float aCenterX = mMindControlled ? (aPosX - 75.0f) : (aPosX + 75.0f);
-	float aPosY = mBoard->GetPosYBasedOnRow(aCenterX, mFireballRow) - 90.0f;
+	// При m00 = -1.0f спрайт рисуется влево от aPosX, поэтому его визуальный центр смещен на -75.0f
+	float aVisualCenterX = mMindControlled ? (aPosX - 75.0f) : (aPosX + 75.0f);
+	float aPosY = mBoard->GetPosYBasedOnRow(aVisualCenterX, mFireballRow) - 90.0f;
 	aFireballReanim->mOverlayMatrix.m12 = aPosY;
 
-	if ((!mMindControlled && aPosX < -180.0f) || (mMindControlled && aPosX > WIDE_BOARD_WIDTH + 180.0f))
+	if ((!mMindControlled && aPosX < -180.0f) || (mMindControlled && aVisualCenterX > WIDE_BOARD_WIDTH + 100.0f))
 	{
 		aFireballReanim->ReanimationDie();
 		mBossFireBallReanimID = ReanimationID::REANIMATIONID_NULL;
@@ -10525,25 +10366,26 @@ void Zombie::UpdateBossFireball()
 
 	if (mMindControlled)
 	{
-		Rect aBallRect(static_cast<int>(aCenterX - 40.0f), static_cast<int>(aPosY + 40.0f), 80, 90);
 		for (Zombie* aZombie : mBoard->mZombies)
 		{
-			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this)
+			if (aZombie->mDead || aZombie->mMindControlled || aZombie == this || aZombie->IsDeadOrDying())
 				continue;
-			if (aZombie->mRow == mFireballRow && aZombie->EffectedByDamage(127))
+
+			// Сравниваем визуальный центр шара с центром тела зомби (mPosX + 45.0f)
+			float aZombieCenterX = aZombie->mPosX + 45.0f;
+			if (aZombie->mRow == mFireballRow && std::abs(aZombieCenterX - aVisualCenterX) < 55.0f)
 			{
-				Rect aZombieRect = aZombie->GetZombieRect();
-				if (GetRectOverlap(aBallRect, aZombieRect) > 0)
+				if (mIsFireBall)
 				{
-					if (mIsFireBall)
-					{
-						aZombie->RemoveColdEffects();
-						aZombie->ApplyBurn();
-					}
-					else
+					aZombie->RemoveColdEffects();
+					aZombie->ApplyBurn();
+				}
+				else
+				{
+					aZombie->TakeDamage(1800, 18U);
+					if (!aZombie->IsDeadOrDying())
 					{
 						aZombie->HitIceTrap();
-						aZombie->TakeDamage(1800, 18U);
 					}
 				}
 			}
@@ -10575,8 +10417,8 @@ void Zombie::UpdateBossFireball()
 
 		if (aFireballReanim->mLoopType == ReanimLoopType::REANIM_LOOP && Rand(10) == 0)
 		{
-			float aBallPosX = aCenterX + RandRangeFloat(-10.0f, 10.0f);
-			float aBallPosY = mBoard->GetPosYBasedOnRow(aCenterX, mFireballRow) + 90.0f + RandRangeFloat(-50.0f, 0.0f);
+			float aBallPosX = aVisualCenterX + (mMindControlled ? -25.0f : 25.0f) + RandRangeFloat(-10.0f, 10.0f);
+			float aBallPosY = mBoard->GetPosYBasedOnRow(aBallPosX, mFireballRow) + 90.0f + RandRangeFloat(-50.0f, 0.0f);
 			int aRenderPosition = Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_GRAVE_STONE, mFireballRow, 6);
 			mApp->AddPvzpParticle(aBallPosX, aBallPosY, aRenderPosition, ParticleEffect::PARTICLE_FIREBALL_TRAIL);
 		}
@@ -10591,8 +10433,8 @@ void Zombie::UpdateBossFireball()
 
 		if (aFireballReanim->mLoopType == ReanimLoopType::REANIM_LOOP && Rand(10) == 0)
 		{
-			float aBallPosX = aCenterX + RandRangeFloat(-10.0f, 10.0f);
-			float aBallPosY = mBoard->GetPosYBasedOnRow(aCenterX, mFireballRow) + 90.0f + RandRangeFloat(-50.0f, 0.0f);
+			float aBallPosX = aVisualCenterX + (mMindControlled ? -25.0f : 25.0f) + RandRangeFloat(-10.0f, 10.0f);
+			float aBallPosY = mBoard->GetPosYBasedOnRow(aBallPosX, mFireballRow) + 90.0f + RandRangeFloat(-50.0f, 0.0f);
 			int aRenderPosition = Board::MakeRenderOrder(RenderLayer::RENDER_LAYER_GRAVE_STONE, mFireballRow, 6);
 			mApp->AddPvzpParticle(aBallPosX, aBallPosY, aRenderPosition, ParticleEffect::PARTICLE_ICEBALL_TRAIL);
 		}
@@ -10600,19 +10442,23 @@ void Zombie::UpdateBossFireball()
 
 	aFireballReanim->Update();
 }
- void Zombie::BossStartDeath()
+
+void Zombie::BossStartDeath()
 {
 	mZombiePhase = ZombiePhase::PHASE_BOSS_HEAD_LEAVE;
 	PlayZombieReanim("anim_head_leave", ReanimLoopType::REANIM_PLAY_ONCE_AND_HOLD, 0, 24.0f);
 
-	mApp->AddPvzpParticle(700.0f, 150.0f, 400000, ParticleEffect::PARTICLE_BOSS_EXPLOSION);
+	float aExplodeX = mMindControlled ? 100.0f : 700.0f;
+	mApp->AddPvzpParticle(aExplodeX, 150.0f, 400000, ParticleEffect::PARTICLE_BOSS_EXPLOSION);
 	mApp->PlaySample(SOUND_BOSSEXPLOSION);
 	mApp->PlayFoley(FoleyType::FOLEY_GARGANTUDEATH);
 
 	BossDie();
 }
 
+
 void Zombie::UpdateBoss()
+
 {
 	Reanimation* aBodyReanim = mApp->ReanimationTryToGet(mBodyReanimID);
 	if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO)
@@ -10624,8 +10470,6 @@ void Zombie::UpdateBoss()
 		}
 		return;
 	}
-
-
 
 	Reanimation* aHeadReanim = mApp->ReanimationGet(mSpecialHeadReanimID);
 	UpdateBossFireball();
@@ -10769,7 +10613,7 @@ void Zombie::UpdateBoss()
 			BossPlayIdle();
 		}
 	}
-		else if (mZombiePhase == ZombiePhase::PHASE_BOSS_DROP_RV)
+	else if (mZombiePhase == ZombiePhase::PHASE_BOSS_DROP_RV)
 	{
 		if (aBodyReanim->ShouldTriggerTimedEvent(0.65f))
 		{
@@ -10781,7 +10625,6 @@ void Zombie::UpdateBoss()
 			BossPlayIdle();
 		}
 	}
-
 	else if (mZombiePhase == ZombiePhase::PHASE_BOSS_HEAD_ENTER)
 	{
 		if (GetBodyDamageIndex() == 2 && aBodyReanim->ShouldTriggerTimedEvent(0.37f))
@@ -10870,6 +10713,7 @@ void Zombie::UpdateBoss()
 	}
 }
 
+
 void Zombie::BossDie()
 {
 	if (!IsOnBoard())
@@ -10903,7 +10747,9 @@ void Zombie::BossDie()
 	RemoveColdEffects();
 }
 
+
 void Zombie::BossSetupReanim()
+
 {
 	Reanimation* aBodyReanim = mApp->ReanimationGet(mBodyReanimID);
 	aBodyReanim->AssignRenderGroupToPrefix("Boss_innerleg", RENDER_GROUP_BOSS_BACK_LEG);
@@ -10953,11 +10799,6 @@ void Zombie::PreloadZombieResources(ZombieType theZombieType)
 		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_DIGGER_DIRT, true);
 		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_ZOMBIE_CHARRED_DIGGER, true);
 	}
-		else if (theZombieType == ZombieType::ZOMBIE_SNOWPEA_HEAD)
-	{
-		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_SNOWPEA, true);
-	}
-
 	else if (theZombieType == ZombieType::ZOMBIE_BOSS)
 	{
 		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_BOSS_DRIVER, true);
@@ -10970,11 +10811,6 @@ void Zombie::PreloadZombieResources(ZombieType theZombieType)
 			ReanimatorEnsureDefinitionLoaded(aDef.mReanimationType, true);
 		}
 	}
-		else if (theZombieType == ZombieType::ZOMBIE_MOWER)
-	{
-		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_LAWNMOWER, true);
-	}
-
 	else if (theZombieType == ZombieType::ZOMBIE_DANCER)
 	{
 		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_BACKUP_DANCER, true);
@@ -10987,7 +10823,7 @@ void Zombie::PreloadZombieResources(ZombieType theZombieType)
 	}
 	else if (theZombieType == ZombieType::ZOMBIE_ZAMBONI)
 	{
-		
+		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_IMP, true);
 		ReanimatorEnsureDefinitionLoaded(ReanimationType::REANIM_ZOMBIE_CHARRED_ZAMBONI, true);
 	}
 	else if (theZombieType == ZombieType::ZOMBIE_CATAPULT)
