@@ -164,8 +164,10 @@ public:
 	int32_t                         mFireballRow;
 	bool                            mIsFireBall;
 	ReanimationID                   mMoweredReanimID;
-	ReanimationID                   mZombatarHeadReanimID;
+		ReanimationID                   mZombatarHeadReanimID;
 	int32_t                         mLastPortalX;
+	int32_t                         mSummonerActionTimer; 
+
 
 public:
 	Zombie();
@@ -400,6 +402,9 @@ public:
 	void                            SetupReanimForLostArm(unsigned int theDamageFlags);
 	bool                            IsSquashTarget(Plant* theExcept);
 	static bool			IsZombotany(ZombieType theZombieType);
+	void                            UpdateZombieSummoner();
+	void                            SummonRandomFollowers();
+
 };
 
 class ZombieDefinition
