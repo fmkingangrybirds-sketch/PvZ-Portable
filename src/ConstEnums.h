@@ -1374,12 +1374,10 @@ enum ZombieType : int32_t
 	ZOMBIE_SQUASH_HEAD,
 	ZOMBIE_TALLNUT_HEAD,
 	ZOMBIE_REDEYE_GARGANTUAR,
-	ZOMBIE_MOWER,
-	ZOMBIE_SNOWPEA_HEAD,
+	ZOMBIE_SUMMONER,
 	NUM_ZOMBIE_TYPES,
 	ZOMBIE_CACHED_POLEVAULTER_WITH_POLE,
 	NUM_CACHED_ZOMBIE_TYPES
-	
 };
 
 // Enums are not supposed to have invalid values, a typedef is much more appropriate
